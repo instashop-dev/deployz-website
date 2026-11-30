@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="620" viewBox="0 0 400 620" font-family="Inter Variable, Inter, system-ui, sans-serif" font-size="15" fill="#111111">
+  <rect width="400" height="620" fill="#FFFFFF" />
+
+  <!-- Customer AWS account -->
+  <rect x="8" y="20" width="384" height="232" rx="14" fill="none" stroke="#71717A" stroke-dasharray="5 4" />
+  <rect x="22" y="9" width="182" height="22" rx="4" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="113" y="25" text-anchor="middle" font-size="14" font-weight="600">Customer AWS account</text>
+  <rect x="28" y="46" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="110" y="76" text-anchor="middle" font-size="15" font-weight="600">NAT gateway</text>
+  <rect x="208" y="46" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="290" y="76" text-anchor="middle" font-size="15" font-weight="600">Load balancer</text>
+  <rect x="28" y="110" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="110" y="140" text-anchor="middle" font-size="15" font-weight="600">ECS Fargate task</text>
+  <rect x="208" y="110" width="164" height="50" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="290" y="140" text-anchor="middle" font-size="15" font-weight="600">RDS database</text>
+  <rect x="28" y="174" width="344" height="50" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="204" text-anchor="middle" font-size="15" font-weight="600">S3 bucket, secrets, logs</text>
+
+  <!-- AWS bill -->
+  <line x1="200" y1="252" x2="200" y2="330" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="252" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="330" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="212" y="286" font-size="14" fill="#52525B">AWS bills the</text>
+  <text x="212" y="304" font-size="14" fill="#52525B">account owner</text>
+  <rect x="28" y="330" width="344" height="52" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="361" text-anchor="middle" font-size="15" font-weight="600">Customer</text>
+
+  <!-- Deployz bill -->
+  <rect x="28" y="428" width="344" height="52" rx="12" fill="#EFF6FF" stroke="#2563EB" />
+  <text x="200" y="459" text-anchor="middle" font-size="15" font-weight="600" fill="#2563EB">Deployz</text>
+  <line x1="200" y1="480" x2="200" y2="558" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="480" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="558" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="212" y="514" font-size="14" fill="#52525B">$49 a month + $19 per</text>
+  <text x="212" y="532" font-size="14" fill="#52525B">billable environment</text>
+  <rect x="28" y="558" width="344" height="52" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="589" text-anchor="middle" font-size="15" font-weight="600">Vendor (you)</text>
+</svg>
