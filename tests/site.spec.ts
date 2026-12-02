@@ -392,10 +392,12 @@ test.describe('public design-system contract', () => {
   });
 
   test('keeps draft compare pages out of the build, the sitemap, and the llms files', async () => {
-    const [sitemap, llms, llmsFull] = await Promise.all(
+    const [sitemap, llms, llmsFullText] = await Promise.all(
       ['dist/sitemap-0.xml', 'dist/llms.txt', 'dist/llms-full.txt'].map((file) => readFile(file, 'utf8')),
     );
     expect(comparePages.length).toBeGreaterThan(0);
+    // Match complete lines: "- URL: https://deployz.dev/compare/" is also the start of every other compare URL.
+    const llmsFull = new Set(llmsFullText.split(/\r?\n/).map((line) => line.trimEnd()));
 
     for (const comparePage of comparePages) {
       const file = comparePage.path === '/compare/' ? 'dist/compare/index.html' : `dist${comparePage.path}index.html`;
@@ -404,7 +406,7 @@ test.describe('public design-system contract', () => {
       expect(built, comparePage.path).toBe(comparePage.published);
       expect(sitemap.includes(`<loc>${url}</loc>`), comparePage.path).toBe(comparePage.published);
       expect(llms.includes(`(${url})`), comparePage.path).toBe(comparePage.published);
-      expect(llmsFull.includes(`- URL: ${url}`), comparePage.path).toBe(comparePage.published);
+      expect(llmsFull.has(`- URL: ${url}`), comparePage.path).toBe(comparePage.published);
     }
     if (compareRoutes.length === 0) {
       expect(await access('dist/compare').then(() => true, () => false)).toBe(false);
@@ -489,10 +491,11 @@ test.describe('public design-system contract', () => {
     expect(fontFamily).toMatch(/inter/i);
   });
 
-  test('has no serious or critical axe violations', async ({ page }) => {
-    // One axe scan per route (about 1s each); parallel projects need more than the default 30s.
-    test.setTimeout(90_000);
-    for (const route of routes) {
+  // One test for each route, so that the time limit does not grow with the number of pages.
+  for (const route of routes) {
+    test(`has no serious or critical axe violations on ${route.path}`, async ({ page }) => {
+      // One axe scan (a few seconds on a busy machine); parallel projects can need more than the default 30s.
+      test.setTimeout(60_000);
       await page.goto(route.path);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -502,8 +505,8 @@ test.describe('public design-system contract', () => {
       );
 
       expect(blockingViolations, route.path).toEqual([]);
-    }
-  });
+    });
+  }
 
   test('does not overflow required responsive and zoom-equivalent widths', async ({ page }) => {
     const viewport = page.viewportSize();
