@@ -15,6 +15,7 @@ import CompareCta from './CompareCta.astro';
 import CompareTable from './CompareTable.astro';
 import DraftNotice from './DraftNotice.astro';
 import LastChecked from './LastChecked.astro';
+import SectionLinks from './SectionLinks.astro';
 
 interface Props {
   entry: CompareEntry;
@@ -59,6 +60,7 @@ const listClass = 'mt-2 grid list-disc gap-1 pl-[22px] text-[15px] text-muted-fo
     <CompareTable
       id="options"
       competitors={listed}
+      links={pageLinks}
       caption={listed.length > 0 ? 'Deployz first, then the other options in alphabetical order. Each competitor fact links to its source.' : 'Deployz facts. Other options show here when their facts are checked.'}
     />
   </div>
@@ -86,7 +88,7 @@ const listClass = 'mt-2 grid list-disc gap-1 pl-[22px] text-[15px] text-muted-fo
           )}
           {pageLinks[competitor.id] && (
             <a href={pageLinks[competitor.id]} class="link-arrow mt-2">
-              Compare Deployz and {competitor.data.name}
+              {competitor.data.tier === 'D' ? 'Compare Deployz with building it yourself' : `Compare Deployz and ${competitor.data.name}`}
               <ArrowRight aria-hidden="true" className="size-4" />
             </a>
           )}
@@ -102,6 +104,7 @@ const listClass = 'mt-2 grid list-disc gap-1 pl-[22px] text-[15px] text-muted-fo
       <h2 id={`hub-section-${index}`} class="text-h2">{section.heading}</h2>
       <div class="max-w-[720px]">
         {section.paragraphs.map((paragraph) => <p class="mt-4 text-[17px] leading-[1.7] text-muted-foreground first:mt-0">{paragraph}</p>)}
+        <SectionLinks links={section.links} />
       </div>
     </div>
   </Section>

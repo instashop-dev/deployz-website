@@ -70,6 +70,7 @@ export function compareMarkdown(entry: CompareEntry, site: URL): string {
     '',
     data.shortAnswer,
     '',
+    ...(data.criteria.length > 0 ? ['## What to look for', '', ...data.criteria.map((criterion) => `- ${criterion.name}: ${criterion.text}`), ''] : []),
     ...(shown.length > 0 ? ['## At a glance', '', ...FACT_KEYS.flatMap(factLines), ''] : []),
     ...shown.flatMap((competitor) => [
       `## ${competitor.data.name}`,
@@ -83,6 +84,7 @@ export function compareMarkdown(entry: CompareEntry, site: URL): string {
       `## ${section.heading}`,
       '',
       ...section.paragraphs.flatMap((paragraph) => [paragraph, '']),
+      ...(section.links.length > 0 ? [...section.links.map((link) => `- [${link.text}](${abs(link.href)})`), ''] : []),
       ...(section.chooseDeployz ? [`Choose Deployz if ${section.chooseDeployz}`, ''] : []),
       ...(section.chooseOther ? [`Choose ${shown[0]?.data.name ?? 'the other option'} if ${section.chooseOther}`, ''] : []),
     ]),

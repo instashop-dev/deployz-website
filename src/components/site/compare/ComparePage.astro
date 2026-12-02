@@ -16,6 +16,7 @@ import CompareTable from './CompareTable.astro';
 import DraftNotice from './DraftNotice.astro';
 import LastChecked from './LastChecked.astro';
 import PriceComparison from './PriceComparison.astro';
+import SectionLinks from './SectionLinks.astro';
 
 interface Props {
   entry: CompareEntry;
@@ -43,8 +44,22 @@ const listClass = 'mt-4 grid list-disc gap-2 pl-[22px] text-muted-foreground mar
   <LastChecked date={pageLastChecked(entry)} subject={competitors.length > 0 ? 'Competitor facts' : 'Facts'} />
 </div>
 
+{data.criteria.length > 0 && (
+  <Section labelledby="criteria-title" class="!pt-10 sm:!pt-12">
+    <SectionHeading id="criteria-title" title="What to look for" />
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {data.criteria.map((criterion) => (
+        <div class="border-t border-border pt-5">
+          <h3 class="text-h3">{criterion.name}</h3>
+          <p class="mt-2 text-muted-foreground">{criterion.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
+
 {competitors.length > 0 && (
-  <Section labelledby="at-a-glance-title" class="!pt-10 sm:!pt-12">
+  <Section labelledby="at-a-glance-title" class={data.criteria.length > 0 ? undefined : '!pt-10 sm:!pt-12'}>
     <SectionHeading id="at-a-glance-title" title="At a glance" />
     <div class="mt-8">
       <CompareTable
@@ -61,6 +76,7 @@ const listClass = 'mt-4 grid list-disc gap-2 pl-[22px] text-muted-foreground mar
       <h2 id={`difference-${index}`} class="text-h2">{section.heading}</h2>
       <div class="max-w-[720px]">
         {section.paragraphs.map((paragraph) => <p class="mt-4 text-[17px] leading-[1.7] text-muted-foreground first:mt-0">{paragraph}</p>)}
+        <SectionLinks links={section.links} />
         {(section.chooseDeployz || section.chooseOther) && (
           <dl class="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
             {section.chooseDeployz && (

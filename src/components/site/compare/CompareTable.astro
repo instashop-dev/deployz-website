@@ -15,9 +15,11 @@ interface Props {
   competitors: Competitor[];
   caption: string;
   id?: string;
+  /** Competitor ID → URL of its own compare page. The column heading then links to that page. */
+  links?: Record<string, string>;
 }
 
-const { competitors, caption, id = 'at-a-glance' } = Astro.props;
+const { competitors, caption, id = 'at-a-glance', links = {} } = Astro.props;
 const captionId = `${id}-caption`;
 const minWidth = 200 + 240 * (competitors.length + 1);
 ---
@@ -35,7 +37,15 @@ const minWidth = 200 + 240 * (competitors.length + 1);
       <tr class="border-y border-border bg-surface-subtle">
         <th scope="col" class="w-[200px] px-4 py-3 font-semibold text-foreground">Topic</th>
         <th scope="col" class="px-4 py-3 font-semibold text-foreground">Deployz</th>
-        {competitors.map((competitor) => <th scope="col" class="px-4 py-3 font-semibold text-foreground">{competitor.data.name}</th>)}
+        {competitors.map((competitor) => (
+          <th scope="col" class="px-4 py-3 font-semibold text-foreground">
+            {links[competitor.id] ? (
+              <a href={links[competitor.id]} class="text-brand underline underline-offset-3 hover:text-brand-hover">{competitor.data.name}</a>
+            ) : (
+              competitor.data.name
+            )}
+          </th>
+        ))}
       </tr>
     </thead>
     <tbody>

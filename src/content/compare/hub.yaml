@@ -43,7 +43,12 @@ sections:
       - "Your customers install the software themselves, also in on-premises or air-gapped sites: Distr or Replicated."
       - "You have a large existing SaaS stack that must run in many targets: Tensor9 or Omnistrate."
       - "You have one or two customer installs and engineers who know AWS: build it yourself with CloudFormation or Terraform."
-      - "You host the app for your own users in your own cloud account: you do not need a BYOC tool. Use a hosting platform. For the difference between hosted SaaS, BYOC and self-hosted delivery, read our page about BYOC deployments on AWS."
+      - "You host the app for your own users in your own cloud account: you do not need a BYOC tool. Use a hosting platform."
+    links:
+      - text: "BYOC deployments on AWS: hosted SaaS, BYOC and self-hosted delivery compared"
+        href: /byoc-deployments/
+      - text: "Build vs buy: Deployz or your own deployment tooling"
+        href: /compare/build-vs-buy-byoc/
   - heading: "Host your own AI app, or deploy it into your customers' AWS accounts?"
     paragraphs:
       - "If your AI app serves your own users, host it yourself. Use a hosting platform or your own cloud account. You pay for the infrastructure, you hold the data, and you ship updates when you want."
