@@ -40,7 +40,7 @@ const minWidth = 200 + 240 * (competitors.length + 1);
         {competitors.map((competitor) => (
           <th scope="col" class="px-4 py-3 font-semibold text-foreground">
             {links[competitor.id] ? (
-              <a href={links[competitor.id]} class="text-brand underline underline-offset-3 hover:text-brand-hover">{competitor.data.name}</a>
+              <a href={links[competitor.id]} class="inline-flex min-h-11 items-center text-brand underline underline-offset-3 hover:text-brand-hover">{competitor.data.name}</a>
             ) : (
               competitor.data.name
             )}
