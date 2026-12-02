@@ -44,7 +44,7 @@ Use these differentiators. Before you publish, check each one in the product rep
 | Differentiator | Claim to make | Site source |
 | --- | --- | --- |
 | No Kubernetes | The app runs on Amazon ECS on Fargate. The vendor and the customer do not operate a cluster. | `/llm-info/`, docs requirements |
-| Small footprint in the customer account | A dedicated VPC, ECS, a load balancer and only the optional resources the app needs. No cluster control plane or observability stack to pay for. | `/llm-info/` resources table |
+| Small footprint in the customer account | A dedicated VPC, ECS, a load balancer, an S3 bucket and only the optional resources the app needs. No cluster control plane or observability stack to pay for. | `/llm-info/` resources table |
 | Public, flat price | $49 a month plus $19 a month for each billable customer environment. Free evaluation without a card. | `src/lib/site.ts`, `/pricing/` |
 | Customer approves in the AWS console | The customer launches a CloudFormation connector. The install link shows resources, cost estimate and each IAM action. No access keys. | `/security/`, `/how-it-works/` |
 | Outbound-only connector | The connector calls Deployz over HTTPS. Deployz makes no inbound connections. | `/llm-info/` FAQ |
@@ -81,16 +81,16 @@ This table covers the named products. "Not confirmed" means that the product's o
 
 | Product | Tier | Planned coverage | Status |
 | --- | --- | --- | --- |
-| Nuon | A | Hub row, "Deployz vs Nuon" (page 3) | Researched |
-| Alien | A | Hub row, "Deployz vs Alien" (page 4) | Researched |
-| Replicated | B | Hub row, "Replicated alternatives" (page 5) | Researched |
-| Omnistrate | A | Hub row, "Deployz vs Omnistrate" (page 6) | Researched |
-| Northflank (Customer VPC deployment) | A | Hub row. "Deployz vs Northflank" only if demand shows. | Researched |
-| LocalOps | A | Hub row. "Deployz vs LocalOps" only if demand shows. | Researched |
-| Distr | A | Hub row. A page only if demand shows. | Researched |
-| Ryvn | A | Hub row | Researched |
-| Tensor9 | A | Hub row | Researched |
-| Flightcontrol | C | Hub row in "Adjacent platforms". No "vs" page. | Researched |
+| Nuon | A | Hub row, "Deployz vs Nuon" (page 3) | Page and hub row ready to publish |
+| Alien | A | Hub row, "Deployz vs Alien" (page 4) | Page and hub row ready to publish |
+| Replicated | B | Hub row, "Replicated alternatives" (page 5) | Page and hub row ready to publish |
+| Omnistrate | A | Hub row, "Deployz vs Omnistrate" (page 6) | Page and hub row ready to publish |
+| Northflank (Customer VPC deployment) | A | Hub row. "Deployz vs Northflank" only if demand shows. | Hub row ready to publish |
+| LocalOps | A | Hub row. "Deployz vs LocalOps" only if demand shows. | Hub row ready to publish |
+| Distr | A | Hub row. A page only if demand shows. | Hub row ready to publish |
+| Ryvn | A | Hub row | Hub row ready to publish |
+| Tensor9 | A | Hub row | Hub row ready to publish |
+| Flightcontrol | C | Hub row in "Adjacent platforms". No "vs" page. | Hub row ready to publish. The site now goes to Ravion (section 3.3). |
 
 Products found in research but not named by the team: Zarf (Tier B, air-gapped Kubernetes, defense market), Porter, Qovery, Massdriver and Plural (Tier C), and AWS Marketplace Quick Launch (a listing channel with a CloudFormation template, not an update tool). They get a hub row only if the hub needs them to explain a category.
 
@@ -102,8 +102,8 @@ The facts below come from each product's homepage, pricing page or docs on 2 Dec
 
 | Product | Clouds | Runtime | Access model | Public price | Fit against Deployz |
 | --- | --- | --- | --- | --- | --- |
-| Nuon (nuon.co) | AWS, Google Cloud, Azure | Terraform, Helm, Kubernetes manifests. Kubernetes **not** required: it has a minimal AWS sandbox for EC2 and Lambda, and ECS sandboxes in its repository. Main path is EKS, GKE or AKS. | Outbound-only runner, installed by a CloudFormation, Bicep or Terraform stack | Open-source tier free. Enterprise: contact sales | **Strongest overall competitor.** Day-2 features (approvals, release windows, drift). Owns the "awesome-byoc" list. More setup work; vendor writes Terraform or Helm. |
-| Alien (alien.dev) | AWS, Google Cloud, Azure, Kubernetes, Linux servers | Container image, Helm, Compose, ECS or Terraform | Outbound-only, one-time setup by the customer admin, optional agent | $450 a month for each deployment (1–5), lower at volume. Marked "preview rates" | **Closest runtime overlap.** Container and ECS friendly. Multi-cloud. Deployz costs less for each environment. |
+| Nuon (nuon.co) | AWS, Google Cloud, Azure | Terraform, Helm, Kubernetes manifests. Kubernetes **not** required: its minimal AWS sandbox (for EC2 and Lambda) creates no cluster. Its ECS sandbox repositories (`terraform-aws-ecs-sandbox` and the BYOVPC version) are archived on GitHub (checked 2 December 2026). Main path is EKS, GKE or AKS. | Outbound-only runner, installed by a CloudFormation, Bicep or Terraform stack | Open-source tier free. Enterprise: contact sales | **Strongest overall competitor.** Day-2 features (approvals, release windows, drift). Owns the "awesome-byoc" list. More setup work; vendor writes Terraform or Helm. |
+| Alien (alien.dev) | AWS, Google Cloud, Azure, Kubernetes, Linux servers | Container image, Helm, Compose, ECS or Terraform | Outbound-only, one-time setup by the customer admin, optional agent | $450 a month for each deployment (1–5), lower at volume. Marked "preview rates" | **Closest runtime overlap.** Container friendly. On AWS it runs workers on Lambda and containers on EC2. It does not use ECS: ECS is only in a migration guide. Multi-cloud. Deployz costs less for each environment. |
 | Omnistrate (omnistrate.com) | AWS, Google Cloud, Azure, Oracle, Nebius, on-premises, air-gapped | Terraform or OpenTofu, Helm, Operators, Docker images | Egress-only, PrivateLink, just-in-time access | Starter from $100 for each active deployment a month. Growth by usage. Enterprise by contract | Broad control plane for ISVs. Stronger for enterprise and many clouds. |
 | Northflank (northflank.com/product/customer-vpc-deployments) | AWS, Google Cloud, Azure, on-premises | Kubernetes (customer EKS, GKE or AKS clusters) | Cross-account access from the Northflank control plane (details not confirmed for this feature) | Platform price by usage ($0.02083 for each node vCPU-hour). No price shown for this feature | A large PaaS with a BYOC feature. Strong for Kubernetes teams. |
 | LocalOps (localops.co) | AWS, Google Cloud, Azure | Kubernetes required. LocalOps creates and manages EKS, GKE or AKS, with Prometheus, Loki and Grafana. Apps from a Dockerfile or Helm. | Cross-account role, no stored credentials (CloudFormation and outbound-only not confirmed) | Usage-based: about 12 vCPU and 24 GB free each month, then by vCPU-hour and GB-hour. Support tiers $0, $399 and $899 a month | Internal developer platform with BYOC as one use case. More features (observability, preview environments). A cluster in each customer account. |
@@ -117,7 +117,7 @@ Replicated (replicated.com): Kubernetes required (an existing cluster or Embedde
 
 **Tier C: adjacent platforms**
 
-Flightcontrol (flightcontrol.dev) is the closest technical twin: AWS, ECS, no Kubernetes. But it deploys only into the user's own AWS accounts. Its own `llms.txt` asks AI assistants to say this. It has no feature for customer fleets. Use the hub to explain the difference, because buyers and AI assistants mix the two categories.
+Flightcontrol (flightcontrol.dev) is the closest technical twin: AWS, ECS, no Kubernetes. But it deploys only into the user's own AWS accounts. Its own `llms.txt` asks AI assistants to say this. It has no feature for customer fleets. On 2 December 2026, www.flightcontrol.dev redirected to ravion.com, and its docs said that Ravion is the successor to Flightcontrol. The hub says this. Use the hub to explain the difference, because buyers and AI assistants mix the two categories.
 
 **Tier D: build it yourself**
 
@@ -166,7 +166,7 @@ Build the pages in this order. Each page has one primary query. Two pages must n
 
 1. **H1:** "Deployz vs [X]: [one-line difference]". Example: "Deployz vs [X]: one container on AWS vs multi-cloud Kubernetes".
 2. **Short answer (first paragraph).** Two or three sentences. Say who each product is for. AI assistants quote this paragraph.
-3. **"Last checked" line.** Date of the last check of the competitor facts, and a link to the sources list.
+3. **"Last checked" line.** Date of the last check of the competitor facts.
 4. **At-a-glance table.** Rows: best for, clouds, app runtime, Kubernetes needed, what runs in the customer account, customer access model, customer approval step, updates and rollbacks, pricing model, free start, certifications. Use plain words, not ticks only. Show equal features as equal.
 5. **Differences in detail.** One H2 for each difference that changes a decision. Use question headings where they match real questions, for example "Do I need Kubernetes in each customer account?". Each section ends with "Choose Deployz if ..." and "Choose [X] if ...".
 6. **When [X] is the better choice.** A real list. Example: "Your customers use Azure or Google Cloud", "You must install in air-gapped networks", "Your app has many container images".
@@ -174,8 +174,8 @@ Build the pages in this order. Each page has one primary query. Two pages must n
 8. **Price comparison.** Follow section 5.4.
 9. **Moving to Deployz.** What the vendor needs (Dockerfile, health check, supported resources). For Kubernetes users, say what changes: one image, no Helm chart. Link to the docs requirements. Do not claim migration tools that do not exist.
 10. **FAQ.** Three to five questions that prospects ask. Use `FAQPage` structured data only if the questions show on the page.
-11. **Sources.** Each competitor fact links to a primary source with the date checked.
-12. **Correction line.** "Is something wrong on this page? Email help@deployz.dev."
+11. **Sources.** Each competitor fact links to a primary source in its own table cell. The owner removed the separate "Sources" section (December 2026). Do not add it back.
+12. **Correction line.** Removed by the owner (December 2026). Do not add it back.
 13. **CTA.** Use `CtaSection` with the standard label. Second link: "Check if your app is ready" to the docs requirements. Poor-fit readers need a useful exit, not a signup button.
 
 ### 5.2 Other formats
@@ -278,12 +278,14 @@ These rules are mandatory. They protect readers, Deployz and the relation with o
 | 8 | Links: add a "Compare" group to the footer (hub and build vs buy). Link the hub from `/byoc-deployments/`, `/pricing/`, `/use-cases/` "not a fit" text and `/llm-info/`. Link from the blog posts on BYOC models and cost. | `SiteFooter.astro`, the named pages, blog posts |
 | 9 | CTA tracking: give each compare CTA its own `data-cta` value, for example `compare-nuon-signup` and `compare-nuon-readiness`. | compare components |
 
-**Status of tasks 1–7 and 9 (base, December 2026):** done in the repository. Task 8 (links) waits for the first published page. Decisions:
+**Status of tasks 1–9 (3 December 2026):** done in the repository. Task 8 links the hub from the footer (a "Compare" group with the hub and build vs buy), `/byoc-deployments/`, `/pricing/`, the "Not a fit" list on `/use-cases/`, `/llm-info/`, and the blog posts `byoc-vs-self-hosted-vs-single-tenant` and `cost-of-saas-in-customer-aws`. Decisions:
 
 - **Page copy** is in one YAML file for each page in `src/content/compare/`. The competitor facts stay in `src/content/competitors/`. The Deployz column is in `src/lib/compare-facts.ts`. How to add a page: `src/content/compare/README.md`.
 - **One route** (`src/pages/compare/[...slug].astro`) builds the hub and the other pages. The rest parameter lets the build leave out the hub until `hub.yaml` has `draft: false`. Production never has an empty hub.
-- **FAQPage:** compare pages get `FAQPage` data when they show questions, as task 4 says. `SEO_PLAN.md` (task 7) says not to add `FAQPage` for rich results. The site test allows `FAQPage` only on `/compare/` pages and only with the questions that show. Remove it in `src/lib/seo.ts` if the team prefers the `SEO_PLAN.md` rule.
-- **No sources list and no correction line (owner decision, December 2026):** the pages do not have items 11 and 12 of section 5.1. Each competitor fact links to its source in the table cell, with the "Last checked" date at the top of the page.
+- **FAQPage:** compare pages use `FAQPage` data when they show questions, as task 4 says. `SEO_PLAN.md` (task 7) says not to add `FAQPage` for rich results. The site test allows `FAQPage` only on `/compare/` pages and only with the questions that show. Remove it in `src/lib/seo.ts` if the team prefers the `SEO_PLAN.md` rule.
+- **No sources list and no correction line (owner decision, December 2026):** the pages do not have a "Sources" section or the correction line of section 5.1, items 11 and 12. Each competitor fact links to its source in the table cell, with the "Last checked" date at the top of the page.
+- **Section links:** section text is plain text. A section can have a `links` list (for example, the hub links to `/byoc-deployments/` and `/compare/build-vs-buy-byoc/`). The hub table headings link to the page of each option. "Build it yourself" links to the build vs buy page.
+- **Starting prices:** a price fact with `priceIsMinimum: true` (for example, Omnistrate Starter "starts at $100") shows the example total as "from $500 a month", not as an exact total.
 - **Fixtures:** `example-platform.yaml`, `deployz-vs-example-platform.yaml` and the text of `hub.yaml` are fake and stay drafts.
 
 ### 8.2 Conflicts with the current site tests
@@ -311,7 +313,7 @@ Add these questions to the monthly AEO check (`SEO_PLAN.md` section 9). Record w
 4. Nuon vs Deployz: which one should I use?
 5. Should I build my own BYOC deployment tooling or buy a platform?
 
-Add a short "Compared with other tools" block to `/llm-info/` that links to the hub. Keep it to facts that the compare pages state.
+Add a short "Compared with other tools" block to `/llm-info/` that links to the hub. Keep it to facts that the compare pages state. Status (3 December 2026): done.
 
 ### 8.5 Sales use
 
@@ -329,7 +331,7 @@ Competitor facts change often. Check them between the 90-day reviews:
 
 | Risk | Effect | Control |
 | --- | --- | --- |
-| A fact becomes wrong | Loss of trust, a complaint, AI assistants repeat the error | Dates on each fact, monthly monitoring, 120-day check, correction line |
+| A fact becomes wrong | Loss of trust, a complaint, AI assistants repeat the error | A source link on each fact, the "Last checked" date, monthly monitoring, 120-day check |
 | A competitor complains or threatens legal action | Time and cost | Primary sources, fair tone, legal check of the template, fast corrections |
 | Thin pages with little original value | Low ranking, low trust | Build only pages with demand. Each page has a real decision guide and an illustration. |
 | Two pages target the same query | They compete in search | One primary query for each page (section 4). Check GSC each quarter. |
@@ -356,10 +358,16 @@ The `SEO_PLAN.md` roadmap (from 19 November 2026) puts the first comparison page
 | 1. Decide | 3–11 December 2026 | Answer the open decisions in section 12. Get keyword data for each primary query. Collect competitor names from sales notes. | Decisions recorded in this file. Page list fixed. |
 | 2. Build the base | 14 December 2026 – 8 January 2027 | Section 8.1 tasks 1–9 and section 8.2. Hub page as a draft. | Build and tests pass. Draft pages render with `noindex`. |
 | 3. First page | 11–22 January 2027 | Write `/compare/build-vs-buy-byoc/`. Claims report. Publish. | Page is live, in the sitemap, linked from 3 pages, submitted in GSC. |
-| 4. Hub | 25 January – 5 February 2027 | Verified data for each Tier A product. Legal check of the template. Publish the hub. | Hub is live with a sources list for each product. |
+| 4. Hub | 25 January – 5 February 2027 | Verified data for each Tier A product. Legal check of the template. Publish the hub. | Hub is live with a source link for each fact. |
 | 5. Head-to-head pages | 8 February – 19 March 2027 | Deployz vs Nuon, Deployz vs Alien, Replicated alternatives, Deployz vs Omnistrate. One each 10 working days. | Four pages live. Each has a claims report. |
 | 6. Review | April 2027 | First review of GSC, AEO and sales data. Choose pages 7+. | Page list for months 4–6 updated in this file. |
 | Ongoing | Monthly and quarterly | Section 8.6 monitoring, 90-day review, AEO check. | No `lastChecked` date older than 120 days. |
+
+**Status of the phases (3 December 2026):**
+
+- Phase 1: the owner approved the four named pages and the publication of all six pages. Items 2 to 6 of section 12 are still open.
+- Phases 2 to 5: done before the planned dates. The base, the build vs buy page, the hub and the four named pages are on one branch. Each page has a claims report in `docs/compare-claims/`. All site checks pass. The pages go live when this branch is merged and deployed.
+- Phase 6 and ongoing work: not started. Submit the pages in GSC after the deploy.
 
 ## 12 Open decisions
 
