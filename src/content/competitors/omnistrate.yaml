@@ -1,0 +1,52 @@
+# Omnistrate (omnistrate.com). Facts from Omnistrate's own homepage, pricing page, docs and llms.txt,
+# checked on 2 December 2026. docs/COMPETITOR_PAGES_PLAN.md, sections 3.3 and 7.
+slug: omnistrate
+name: Omnistrate
+url: https://www.omnistrate.com
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: A software distribution platform for ISVs. It creates a private-label control plane and deploys and operates the vendor's software as hosted SaaS, in customer cloud accounts (BYOC), on premises or in air-gapped networks.
+bestFor:
+  - ISVs whose customers use several clouds, on-premises or air-gapped environments
+  - Teams that ship Helm charts, Kubernetes Operators, Docker Compose or Terraform
+  - Vendors that need a customer portal, metering, billing and marketplace listings in one platform
+notIdealFor:
+  - Teams that do not want a Kubernetes cluster in each customer cloud account
+facts:
+  clouds:
+    value: "AWS, Google Cloud, Azure, Oracle Cloud, Nebius, on-premises and air-gapped environments"
+    source: https://www.omnistrate.com/
+  runtime:
+    value: "Docker Compose, Helm charts, Kustomize, Kubernetes Operators, and Terraform or OpenTofu"
+    source: https://docs.omnistrate.com/build-guides/build-from-terraform/
+  kubernetes:
+    value: "Yes. In BYOC account mode, Omnistrate sets up an EKS, GKE or AKS cluster in the customer account"
+    source: https://docs.omnistrate.com/governance-guides/cloud-account-permissions/
+  inCustomerAccount:
+    value: "A VPC or network, an EKS, GKE or AKS cluster, an NGINX network load balancer, the Omnistrate service deployment agent, and the vendor's software"
+    source: https://docs.omnistrate.com/governance-guides/cloud-account-permissions/
+  accessModel:
+    value: "Cluster access uses a reverse tunnel with mTLS. No inbound firewall ports. Just-in-time cluster access with automatic or manual approval"
+    source: https://docs.omnistrate.com/operate-guides/deployment-cell-access/
+  approval:
+    value: "The customer onboards the account from the customer portal: a CloudFormation stack on AWS, Cloud Shell on Google Cloud and Azure"
+    source: https://docs.omnistrate.com/build-guides/byoc-deployment/
+  updates:
+    value: "Immutable versions. Fleet upgrades in batches, now or on a schedule, with notifications. Upgrades pause when an instance fails"
+    source: https://docs.omnistrate.com/dev-ops-guides/upgrades/
+  priceModel:
+    value: "Platform fees only. Starter: for each active deployment. Growth: usage-based vCPU-hours. Enterprise: custom contract. Cloud costs are separate"
+    source: https://www.omnistrate.com/pricing
+  priceFrom:
+    value: "Starter starts at $100 a month for each active deployment"
+    unitPrice: 100
+    unit: deployment
+    source: https://www.omnistrate.com/pricing
+  freeStart:
+    value: "First month free. No credit card"
+    source: https://www.omnistrate.com/pricing
+  certifications:
+    value: "SOC 2 Type II, ISO 27001, HIPAA and GDPR, as Omnistrate states"
+    source: https://www.omnistrate.com/
