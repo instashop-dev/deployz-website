@@ -1,0 +1,66 @@
+# "Deployz vs Alien" page. Alien facts: src/content/competitors/alien.yaml. Deployz facts: src/lib/compare-facts.ts.
+slug: deployz-vs-alien
+format: vs
+draft: false
+title: "Deployz vs Alien (alien.dev): one container on AWS vs a multi-cloud platform"
+seoTitle: "Deployz vs Alien (alien.dev): AWS vs multi-cloud BYOC"
+description: "Deployz vs Alien (alien.dev): Deployz runs one container in customers' AWS accounts. Alien covers more clouds, Kubernetes and Linux servers."
+shortAnswer: "Alien (alien.dev) and Deployz both deploy a vendor's software into each customer's own environment. Alien is the broader platform: AWS, Google Cloud, Azure, Kubernetes and Linux servers, with many containers and serverless workers. Deployz is for one container app on AWS only, with a lower public price for each customer environment."
+competitors:
+  - alien
+sections:
+  - heading: "Which clouds and environments do my customers use?"
+    paragraphs:
+      - "Alien deploys into AWS, Google Cloud and Azure accounts, into Kubernetes clusters and onto Linux machines, also on premises. Its docs also describe an air-gapped mode for Kubernetes."
+      - "Deployz deploys only into AWS accounts. It does not support Google Cloud, Azure, Kubernetes, on-premises servers or air-gapped installs."
+    chooseDeployz: "all your customers use AWS and you do not expect that to change soon."
+    chooseOther: "some customers use Google Cloud, Azure, Kubernetes or their own servers."
+  - heading: "What shape is my app?"
+    paragraphs:
+      - "In Alien, you describe a stack in a file: alien.ts (TypeScript) or alien.toml. A stack can have many Containers from images and Workers that run as functions (on AWS, Lambda). Alien has guides to move an app from Helm, Docker Compose, ECS or Terraform."
+      - "Deployz needs one Linux x86-64 container image from a Dockerfile. Optional background workers use the same image. Deployz reads your GitHub repository, reports blockers and builds a versioned release. You do not write an infrastructure file."
+    chooseDeployz: "your app is one container image and you do not want to describe your infrastructure in code."
+    chooseOther: "your app has several images, serverless functions, GPU workloads or ARM64 images."
+  - heading: "What runs in the customer account, and how does access work?"
+    paragraphs:
+      - "On AWS, the customer's one-time setup creates a management role and a new or existing network. Alien then runs the stack on AWS services such as Lambda and EC2 machines. Alien calls the AWS APIs through the scoped cross-account role. On Kubernetes and Linux machines, an outbound-only agent pulls the releases instead."
+      - "Deployz creates a dedicated VPC, ECS on Fargate, a load balancer and only the optional resources the app needs. A connector in the customer account calls out to Deployz over HTTPS. Deployz makes no inbound connections and asks for no access keys."
+      - "Neither product needs a Kubernetes cluster in a customer's AWS account. Neither product makes an inbound network connection into the customer's network."
+    chooseDeployz: "your customers prefer a connector that runs in their account and calls out, and the app fits on ECS on Fargate."
+    chooseOther: "your customers accept a scoped cross-account role, or you need an outbound-only agent on Kubernetes or servers."
+  - heading: "How does the customer approve the install?"
+    paragraphs:
+      - "Both products can send the customer a setup link. In Alien, the customer's admin runs a one-time setup with CloudFormation, Terraform or the CLI, with the admin's own credentials. The admin can review the CloudFormation template or the Terraform plan first."
+      - "In Deployz, the install link shows the AWS resources, an AWS cost estimate and each IAM action. The customer launches the connector as a CloudFormation stack in the AWS console. The customer does not need a Deployz account."
+    chooseDeployz: "your customer wants an AWS cost estimate and a plain list of the resources and IAM actions on the install page, without reading a template."
+    chooseOther: "your customer's admin prefers Terraform or the CLI for the setup."
+  - heading: "How do updates and rollbacks work?"
+    paragraphs:
+      - "Both products manage updates and rollbacks after the install. Alien uses release channels: you promote a release to a channel, pin one deployment to a release, or roll back by promoting an earlier release."
+      - "In Deployz, the vendor starts each update and can roll back, in the dashboard or through the Deployz API. A new version is ready only when its health check passes."
+    chooseDeployz: "you want each customer to get an update only when you start it for that customer, with no channels to set up."
+    chooseOther: "you want canary and production channels for a large fleet."
+whenOtherBetter:
+  - "Your customers use Google Cloud, Azure, Kubernetes or their own Linux servers."
+  - "You must install in air-gapped networks."
+  - "Your app has several container images, serverless functions, GPU workloads or ARM64 images."
+  - "You want customer-managed keys or local AI models as platform features."
+  - "You want release channels and pins for a large fleet of deployments."
+whenDeployzBetter:
+  - "Your app is one container image and all your customers use AWS."
+  - "You want a lower public price for each customer environment. See the price comparison below."
+  - "You do not want to write an infrastructure file. Deployz reads your repository and builds the release."
+  - "Your customers want an AWS cost estimate and a plain list of each IAM action on the install page before they approve."
+moving:
+  - "Deployz needs one Linux x86-64 container image built from a Dockerfile, a health check, and only the supported AWS resources: optional background workers from the same image, PostgreSQL or MySQL, and the other resources in the docs requirements."
+  - "If your Alien stack has several Containers or Workers, you must combine them into one image first. Deployz does not use your alien.ts or alien.toml file. It reads your repository and shows the blockers."
+  - "Deployz has no migration tool for Alien deployments. Plan a new install in each customer's AWS account."
+faq:
+  - question: "Is Alien (alien.dev) the same kind of product as Deployz?"
+    answer: "Yes. Both deploy a vendor's software into each customer's own environment and manage updates. Alien supports more clouds and app shapes. Deployz supports one container app on AWS only."
+  - question: "Which one costs less for 5 customers on AWS?"
+    answer: "From the public prices, Deployz costs less. The price comparison on this page shows the formula for each product. Alien marks its prices as preview rates. AWS charges are separate for both."
+  - question: "Do I need Kubernetes with Alien or Deployz?"
+    answer: "No. Alien uses the cloud's own services in a cloud account and supports Kubernetes as an option. Deployz uses Amazon ECS on Fargate and does not support Kubernetes."
+  - question: "Is Deployz SOC 2 certified?"
+    answer: "No. Deployz is not SOC 2 or ISO 27001 certified. A SOC 2 Type II examination is planned. We did not find a public certification statement from Alien."
