@@ -43,6 +43,7 @@ facts:
     value: "Starter starts at $100 a month for each active deployment"
     unitPrice: 100
     unit: deployment
+    priceIsMinimum: true
     source: https://www.omnistrate.com/pricing
   freeStart:
     value: "First month free. No credit card"

@@ -103,6 +103,8 @@ const fact = z.object({
   // A total is calculated only when `unit` is `deployment` or `environment` (plan, section 5.4).
   unitPrice: z.number().nonnegative().optional(),
   unit: z.enum(PRICE_UNITS).optional(),
+  // true when `unitPrice` is a starting price ("starts at $100"). The page then prints "From $500 a month".
+  priceIsMinimum: z.boolean().optional(),
 });
 
 const competitors = defineCollection({
@@ -171,6 +173,10 @@ const compare = defineCollection({
             paragraphs: z.array(z.string().min(1)).min(1),
             chooseDeployz: z.string().min(1).optional(),
             chooseOther: z.string().min(1).optional(),
+            // Optional links under the section, for example to /byoc-deployments/. A site path or an https URL.
+            links: z
+              .array(z.object({ text: z.string().min(1), href: z.string().regex(/^(\/|https:\/\/)/, 'A link is a site path ("/...") or an https URL.') }))
+              .default([]),
           }),
         )
         .default([]),

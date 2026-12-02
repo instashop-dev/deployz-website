@@ -23,7 +23,10 @@ const rows = competitors.map((competitor) => {
   const name = competitor.data.name;
   if (!fact) return { competitor, fact, total: `Not public. Contact ${name}.` };
   if (fact.unit && TOTAL_UNITS.includes(fact.unit) && fact.unitPrice !== undefined) {
-    return { competitor, fact, total: `${EXAMPLE_ENVIRONMENTS} × ${money(fact.unitPrice)} = ${money(EXAMPLE_ENVIRONMENTS * fact.unitPrice)} a month` };
+    const total = money(EXAMPLE_ENVIRONMENTS * fact.unitPrice);
+    // A starting price gives a lowest total, not an exact one.
+    if (fact.priceIsMinimum) return { competitor, fact, total: `${EXAMPLE_ENVIRONMENTS} × ${money(fact.unitPrice)} = from ${total} a month` };
+    return { competitor, fact, total: `${EXAMPLE_ENVIRONMENTS} × ${money(fact.unitPrice)} = ${total} a month` };
   }
   if (fact.unit === 'contract') return { competitor, fact, total: `Not public. Contact ${name}.` };
   if (fact.unit === 'vcpu-hour' || fact.unit === 'gb-hour') return { competitor, fact, total: 'Depends on the size of the app' };
