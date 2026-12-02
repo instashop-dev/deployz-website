@@ -1,0 +1,94 @@
+# Build vs buy: Deployz or your own customer-deployment tooling on AWS (plan, sections 4, 5.2 and 7).
+# The "Build it yourself" column of the table and the price row come from
+# src/content/competitors/build-it-yourself.yaml. Each fact there links to the AWS documentation.
+# Claims report: docs/compare-claims/build-vs-buy-byoc.md.
+slug: build-vs-buy-byoc
+format: build-vs-buy
+draft: false
+title: "Build vs buy BYOC: your own AWS tooling or Deployz"
+description: "Build your own tooling to deploy into customer AWS accounts, or use Deployz? The parts to build, the costs, and when building is the better choice."
+shortAnswer: "Build your own tooling if you have one or two customers, an infrastructure team, or needs that Deployz does not support, such as other clouds, multi-image apps or existing customer VPCs. Use Deployz if your app is one container, your customers use AWS, and you want installs, updates, rollbacks and status without a platform project first. In both cases, the customer pays AWS for the resources in their account."
+competitors:
+  - build-it-yourself
+reviewedBy: Team Deployz
+lastReviewed: 2026-12-02
+sections:
+  - heading: "What does a homemade BYOC platform need?"
+    paragraphs:
+      - "To deploy your app into each customer's own AWS account, you need more than a template. A working setup has nine parts: access to the customer account, infrastructure as code for each customer, image distribution, health checks, updates and rollbacks, status, a customer approval page, secrets, and off-boarding. The sections below describe the work in each part, and what Deployz does instead."
+      - "This page gives no hour counts. The effort depends on your app, your team and your customers. For a first estimate, count which of the nine parts you already have, and which ones you must build, test in a fresh AWS account, and keep working as AWS and your app change."
+  - heading: "How does your tooling get into the customer's AWS account?"
+    paragraphs:
+      - "If you build it: the usual AWS pattern for third-party access is an IAM role in the customer account that your AWS account assumes. AWS recommends an external ID in the role's trust policy, to prevent the confused deputy problem. You also decide which actions the role can do. A permissions boundary sets the maximum permissions of a role, but it does not grant permissions on its own, so you write and test both. If the customer uses AWS Organizations, a service control policy can deny an action that your IAM policy allows."
+      - "With Deployz: Deployz does not assume a role in the customer account and gets no access keys. The customer launches a connector (a Lambda function and a role with a permissions boundary) in their own account. The connector calls out to Deployz over HTTPS about every minute, and Deployz makes no inbound connections. Most write actions are limited to the resources of one deployment."
+      - "One real limit we hit: an IAM managed policy can have at most 6,144 characters. The Deployz connector policies reached that size, so the permissions are split into more than one policy. A homemade role with scoped permissions can reach the same quota."
+    chooseDeployz: "you do not want to design, scope and test a cross-account role for each customer."
+    chooseOther: "your customers require a specific access model, for example a role that their own security team writes."
+  - heading: "Who writes the infrastructure for each customer?"
+    paragraphs:
+      - "If you build it: you write CloudFormation templates or Terraform modules for the network, the compute, the load balancer, the database and the storage. Then you run them once for each customer account and Region, and keep each copy at a known version. CloudFormation StackSets can create, update or delete stacks in many accounts and Regions with one operation, but they need their own permissions setup. Each account also has its own service quotas, and many quotas are per Region."
+      - "With Deployz: a rule-based compiler, which uses no AI, creates a CloudFormation template from what the app needs. It creates only resources from one supported architecture: a new, dedicated VPC, Amazon ECS on Fargate behind an Application Load Balancer, an S3 bucket, and the optional database and cache. The connector creates the stack in the customer account."
+      - "A real case from building this: when a database subnet group covers only two Availability Zones, RDS can report that no capacity is available in either. Deployz now gives the database subnets in every available Availability Zone of the Region, and lets RDS choose one."
+    chooseDeployz: "your app fits the supported architecture and you do not want to maintain templates for each customer."
+    chooseOther: "you need resources that Deployz does not create, or the app must use the customer's existing VPC."
+  - heading: "How does each customer account get your container image?"
+    paragraphs:
+      - "If you build it: you build the image, push it to a registry, and give each customer account permission to pull it. With Amazon ECR, a repository policy can allow another AWS account to pull images. You add the customer account to the policy at install, and remove it at off-boarding. Pin each deployment to an image digest, so that every customer runs the image you tested."
+      - "With Deployz: Deployz builds a versioned release from a commit in your GitHub repository, stores the image in the Deployz registry, and gives pull access to the customer account. Each deployment uses the image digest of the release. New app tasks pull images from the Deployz registry, so this part depends on Deployz."
+    chooseDeployz: "you want release builds and image access for each customer without running them yourself."
+    chooseOther: "the customer must pull images only from a registry in their own account."
+  - heading: "How do you know a release is healthy, and how do you roll back?"
+    paragraphs:
+      - "If you build it: an Application Load Balancer sends health checks to its targets and sends traffic only to healthy targets. Amazon ECS can also run a container health check. For rollbacks, the ECS deployment circuit breaker can detect a failed service deployment and roll back to the last deployment that completed. You still decide when each customer gets an update, run the database migration once per release, and record which version runs where."
+      - "With Deployz: Deployz deploys the release and marks it ready when its health check passes. The vendor starts each update and can roll back, in the dashboard or through the Deployz API. If a new version fails its health check, the previous version keeps running. A rollback does not reverse database migrations. An ECS rollback also does not reverse them, unless your own tooling runs down migrations."
+    chooseDeployz: "you want each update, rollback and its result in one place for every customer."
+    chooseOther: "you want to control every step of the release process with your own code."
+  - heading: "How do you see the status of every customer?"
+    paragraphs:
+      - "If you build it: you need a way to collect the state of each deployment from accounts that you do not own. With a cross-account role, your system polls each account. With an agent, the agent reports to you. Either way, you build the collection, the storage and the screen that shows it, and you decide what to do when a customer account stops answering."
+      - "With Deployz: the connector reports the deployment state, the health, the running release and the AWS resources. The vendor sees each customer environment in the dashboard. Deployz does not receive database data, cache contents, S3 data or application logs."
+    chooseDeployz: "you want status for every customer without building a reporting system."
+    chooseOther: "you need your own metrics or logs from inside each customer account in your monitoring tools."
+  - heading: "What does the customer see before they approve?"
+    paragraphs:
+      - "If you build it: a CloudFormation quick-create link opens the customer's AWS console with your template URL and parameters filled in. If the template creates IAM resources, the customer must acknowledge that before the stack is created. A customer security team may also ask what the stack creates, what it costs and which permissions it asks for. You write that page and keep it the same as the template."
+      - "With Deployz: the install link shows the AWS resources, an AWS cost estimate and every IAM action requested. The customer launches the connector as a CloudFormation stack in their own AWS console. The customer does not need a Deployz account; they confirm their email with a one-time code."
+    chooseDeployz: "you want an approval page that Deployz builds from the same deployment spec as the stack."
+    chooseOther: "your customers have their own approval process, and they do not need a page from you."
+  - heading: "Where do secrets and settings go?"
+    paragraphs:
+      - "If you build it: you store each customer's settings and secrets, and send them to the right account. AWS Secrets Manager can hold secrets in the customer account, and CloudFormation dynamic references can read them during stack operations. You also decide where a value lives before the customer account is connected, who can read it, and how a change reaches running deployments."
+      - "With Deployz: values are held encrypted until the customer account connects, then delivered to AWS Secrets Manager in the customer account. A change to a runtime value reaches running deployments. A build-time value can still end up in the release image, depending on your Dockerfile."
+  - heading: "What happens when a customer leaves?"
+    paragraphs:
+      - "If you build it: you delete the stacks, but not always the data. A CloudFormation DeletionPolicy of Retain keeps a resource when its stack is deleted, and RDS deletion protection stops a database from being deleted. You decide what to keep, what to delete, and who confirms each step. You also remove the customer's image access and your role."
+      - "With Deployz: removal deletes the app and most infrastructure, but keeps the database, its credentials, the S3 bucket and the network parts that the database uses. These still have AWS charges. Deleting them is a separate, confirmed step. Then the customer deletes the connector stack to end Deployz access."
+  - heading: "What does each option cost?"
+    paragraphs:
+      - "The price table below uses the same example vendor as every compare page. For building it yourself, the cost is engineering time: first to build the nine parts, then to keep them working. This page does not estimate that time, because it depends on your team and your app."
+      - "AWS charges are separate in both cases. The customer pays AWS for the resources in their account, for example the load balancer, the NAT gateway, Fargate tasks and the database. Deployz adds no markup to AWS charges. A homemade platform can also add AWS costs in your own account, for the systems that run it."
+whenOtherBetter:
+  - "You have one or two customer installs, and a person on your team can run them by hand."
+  - "You already have an infrastructure team that runs CloudFormation or Terraform for many AWS accounts."
+  - "Your customers use Azure, Google Cloud, on-premises servers or air-gapped networks."
+  - "Your app has services that need separate container images, or it runs on Kubernetes, serverless, GPU or ARM64."
+  - "The app must deploy into the customer's existing VPC, or it needs a message broker such as Kafka or RabbitMQ."
+  - "Your customers require that no third-party service is part of the deployment process."
+whenDeployzBetter:
+  - "Your app is one Linux x86-64 container image, built from a Dockerfile."
+  - "Your customers use AWS, and you expect more than a few customer installs."
+  - "You want the first customer install soon, without a platform project first."
+  - "You want customers to see the resources, an AWS cost estimate and each IAM action before they approve."
+  - "You want a public price for each customer environment instead of a team to build and maintain the tooling."
+moving:
+  - "To move from your own tooling to Deployz, your app needs a Dockerfile that builds one Linux x86-64 image, a web or API service that answers HTTP requests, and only the supported resources: PostgreSQL or MySQL, a Redis-compatible cache and S3 storage."
+  - "Deployz creates a new deployment in a new, dedicated VPC. It does not take over stacks that your own tooling created. Plan how to move each customer's data from the old database to the new one, then remove the old stacks with your own tooling."
+faq:
+  - question: "Is it cheaper to build your own BYOC tooling?"
+    answer: "It has no license fee, but it costs engineering time to build and maintain. With one or two customers, building can cost less. With more customers, each new account adds install, update and support work. AWS charges are the same kind of cost in both cases: the customer pays AWS for the resources in their account."
+  - question: "Can I start with my own scripts and move to Deployz later?"
+    answer: "Yes, if your app fits the supported architecture. Deployz creates new deployments; it does not take over stacks that your scripts created. You move each customer's data to the new deployment."
+  - question: "Can I stop using Deployz and run the deployments myself?"
+    answer: "Deployz uses standard AWS services and no proprietary runtime, so the app can keep running if you stop using Deployz. Future deployments then become your job. The default deployz.dev URL and the Deployz image registry still depend on Deployz."
+  - question: "Does Deployz support other clouds or existing VPCs?"
+    answer: "No. AWS is the only supported cloud, and Deployz creates a new, dedicated VPC for each deployment. If you need another cloud or an existing customer VPC, build your own tooling or use another product."
