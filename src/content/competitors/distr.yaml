@@ -1,0 +1,25 @@
+# Distr. Facts from Distr's own pages, checked 2026-12-02.
+slug: distr
+name: Distr
+url: https://distr.sh
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: An open-source platform to distribute self-hosted software. An agent in each customer environment installs Docker Compose apps or Helm charts. It also has license keys and a private container registry.
+bestFor:
+  - Vendors that ship Docker Compose apps or Helm charts to customer clouds, on-premises or air-gapped sites
+  - Teams that want an open-source tool that they can host themselves
+notIdealFor:
+  - Teams that want the platform to create the cloud infrastructure for each customer without infrastructure code
+facts:
+  clouds: { value: "Customer VPCs, GovCloud, on-premises and air-gapped environments, on Docker, Kubernetes, VMs or bare metal", source: https://distr.sh }
+  runtime: { value: "Docker Compose files, Helm charts and other OCI artifacts", source: https://distr.sh/docs/ }
+  kubernetes: { value: "No. The Docker agent runs Docker Compose apps on any Linux host. A Kubernetes agent is available for Helm", source: https://distr.sh/docs/controllers/ }
+  inCustomerAccount: { value: "One Distr deployment agent for each target: a Docker agent on the host or a Kubernetes agent in the cluster", source: https://distr.sh/docs/controllers/ }
+  accessModel: { value: "Outbound-only agent that polls Distr over HTTPS. Distr never connects to the agent", source: https://distr.sh/docs/controllers/security/ }
+  approval: { value: "A person with access to the host or cluster runs one install command", source: https://distr.sh/docs/controllers/docker-controller/ }
+  updates: { value: "Deployment history and rollbacks on all plans", source: https://distr.sh/pricing/ }
+  priceModel: { value: "Plans priced by internal users and customer organizations. Enterprise is a flat yearly rate", source: https://distr.sh/pricing/ }
+  priceFrom: { value: "Pro from $80 a month (1 internal user and 1 customer organization). Business from $160 a month. Enterprise from $59,000 a year", unitPrice: 80, unit: month, source: https://distr.sh/pricing/ }
+  freeStart: { value: "Free, open-source Community Edition (self-hosted)", source: https://distr.sh/pricing/ }

@@ -1,0 +1,26 @@
+# LocalOps. Facts from LocalOps's own pages, checked 2026-12-02.
+# Certifications are left out: on that date the docs and the homepage FAQ did not agree.
+slug: localops
+name: LocalOps
+url: https://localops.co
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: An internal developer platform that also deploys into customer cloud accounts. It creates a managed Kubernetes cluster with Prometheus, Loki and Grafana in each environment.
+bestFor:
+  - Teams that want a developer platform with built-in monitoring for their own cloud and their customers' clouds
+  - Vendors whose customers use AWS, Google Cloud or Azure
+notIdealFor:
+  - Teams that do not want a Kubernetes cluster and a monitoring stack in each customer environment
+facts:
+  clouds: { value: "AWS, Google Cloud and Azure", source: https://localops.co/llms.txt }
+  runtime: { value: "Docker containers built from a Git branch", source: https://docs.localops.co/howitworks }
+  kubernetes: { value: "Yes. LocalOps creates and manages a Kubernetes cluster in each environment (EKS on AWS)", source: https://docs.localops.co/howitworks }
+  inCustomerAccount: { value: "A VPC, a managed Kubernetes cluster, compute servers and volumes, and Prometheus, Loki and Grafana", source: https://docs.localops.co/howitworks }
+  accessModel: { value: "A cross-account IAM role that LocalOps assumes through OIDC for temporary credentials. LocalOps stores no static AWS keys", source: https://docs.localops.co/environment/security.md }
+  approval: { value: "On AWS, an administrator in the customer account launches a CloudFormation stack from a LocalOps link. It creates the OIDC provider, the role and the policy", source: https://docs.localops.co/accounts/aws.md }
+  updates: { value: "Each Git commit builds and rolls out. Rollback from the LocalOps console", source: https://docs.localops.co/use-cases/byoc }
+  priceModel: { value: "Pay as you go, by vCPU-hour and GB-hour of managed capacity. Optional support plans. The cloud provider bills the infrastructure", source: https://localops.co/pricing }
+  priceFrom: { value: "$0.0145834 for each vCPU-hour and $0.0076389 for each GB-hour. Priority support $399 a month, VIP support $899 a month", unitPrice: 0.0145834, unit: vcpu-hour, source: https://localops.co/pricing }
+  freeStart: { value: "The first 8,760 vCPU-hours and 17,520 GB-hours each month are free. No card", source: https://localops.co/pricing }

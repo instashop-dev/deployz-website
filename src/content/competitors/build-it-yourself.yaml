@@ -1,0 +1,23 @@
+# Build it yourself (Tier D): the vendor writes its own deployment tooling. Used by the hub table only.
+# Facts from AWS and HashiCorp docs, checked 2026-12-02. The full comparison is the build vs buy page.
+slug: build-it-yourself
+name: Build it yourself
+url: https://aws.amazon.com/cloudformation/
+tier: D
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: Your team writes the templates, the cross-account access, the update process and the customer instructions, with tools such as CloudFormation or Terraform. You pay no tool fee, but you own all of the work.
+bestFor:
+  - Vendors with one or two customer installs and engineers who know AWS well
+  - Apps that need resources or clouds that no platform supports
+notIdealFor:
+  - Small teams that do not want to maintain deployment tooling for each customer
+facts:
+  clouds: { value: "Your choice. Terraform has providers for AWS, Azure, Google Cloud and many other platforms", source: https://developer.hashicorp.com/terraform/intro }
+  runtime: { value: "Your choice. On AWS, for example Amazon ECS, Amazon EKS or Amazon EC2", source: https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html }
+  kubernetes: { value: "Your choice. Amazon ECS runs containers without Kubernetes", source: https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html }
+  accessModel: { value: "Usually a cross-account IAM role that the customer creates and your AWS account assumes", source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html }
+  approval: { value: "Your choice. For example, the customer creates a stack from your CloudFormation template in their AWS console", source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stack.html }
+  updates: { value: "Your team writes and runs each update and rollback, for example as CloudFormation stack updates", source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks.html }
+  priceModel: { value: "No tool fee for CloudFormation with AWS resource types. AWS bills the resources", source: https://aws.amazon.com/cloudformation/pricing/ }

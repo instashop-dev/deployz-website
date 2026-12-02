@@ -1,21 +1,62 @@
-# The hub at /compare/ (format: hub). FIXTURE COPY: replace all text before you publish.
-# While `draft: true`, /compare/ is not built in production (src/lib/compare.ts).
+# The hub at /compare/ (format: hub). docs/COMPETITOR_PAGES_PLAN.md, sections 3, 4, 5.2, 5.3 and 7.
+# The table and the product sections come from src/content/competitors/. Deployz is first; the others
+# are in alphabetical order (src/lib/compare.ts). Tier C products show in "Not the same category".
+# The hub shows only published competitors, so the order of this list does not change the page.
 slug: hub
 format: hub
-draft: true
-title: "BYOC deployment platforms compared (fixture)"
-seoTitle: "BYOC Deployment Platforms Compared (fixture)"
-description: "Fixture hub. It shows the layout of the /compare/ category page. Replace this text before you publish the hub."
-shortAnswer: "This is fixture text for the hub. A real hub says which tool fits which team, with Deployz for one container on AWS."
+draft: false
+title: "BYOC deployment platforms compared"
+seoTitle: "BYOC Deployment Platforms Compared"
+description: "Compare tools that deploy your SaaS into customer cloud accounts: Deployz, Nuon, Alien, Omnistrate, Replicated and more, or build it yourself."
+shortAnswer: "Deployz fits small B2B SaaS teams with one container app whose customers use AWS: no Kubernetes and a public price. Alien, Nuon, Northflank, Omnistrate, Ryvn and Tensor9 fit vendors that need more clouds or enterprise controls. Distr and Replicated fit apps that customers install themselves. With one or two customer installs, building it yourself can be enough."
 competitors:
-  - example-platform
+  - alien
+  - build-it-yourself
+  - distr
+  - localops
+  - northflank
+  - nuon
+  - omnistrate
+  - replicated
+  - ryvn
+  - tensor9
+  - flightcontrol
 criteria:
   - name: "Clouds"
-    text: "Fixture text. Which clouds your customers use."
-  - name: "Runtime"
-    text: "Fixture text. What your app is: one container, many services or a Helm chart."
+    text: "List the clouds that your customers use today. If one customer needs Azure, Google Cloud or an on-premises install, an AWS-only tool does not fit."
+  - name: "App runtime"
+    text: "Check what the tool deploys: one container image, Helm charts, Docker Compose or infrastructure code. A tool that needs a format that you do not have adds work before the first install."
+  - name: "What runs in the customer account"
+    text: "Some tools create a Kubernetes cluster and a monitoring stack in each account. Others create only the app services and an agent. The customer pays AWS for each resource and reviews each one."
+  - name: "Customer access model"
+    text: "Find out how the tool reaches the customer account: an outbound-only agent, a cross-account role or stored keys. The security team of your customer will ask."
+  - name: "Price model"
+    text: "Prices are for each deployment, for each vCPU-hour, for each license or by contract. Calculate the cost for your number of customers. Cloud charges are separate for every option."
   - name: "Setup effort"
-    text: "Fixture text. What the vendor must write before the first install."
+    text: "Count the work before the first customer install: infrastructure code, Helm charts, a cluster to operate, or a sales call. A small team with one app needs the shortest path."
+sections:
+  - heading: "Best choice by situation"
+    paragraphs:
+      - "Your app is one container and your customers use AWS: Deployz. It runs the app on Amazon ECS on Fargate, so nobody operates a Kubernetes cluster. The customer approves a CloudFormation connector in their AWS console."
+      - "Your customers use Azure, Google Cloud or on-premises infrastructure: Alien, Nuon, Northflank, Omnistrate, Ryvn or Tensor9. Deployz supports AWS only."
+      - "Your app already ships as a Helm chart on Kubernetes: Northflank, LocalOps, Nuon, Ryvn or Replicated. Deployz does not deploy Kubernetes apps."
+      - "Your customers install the software themselves, also in on-premises or air-gapped sites: Distr or Replicated."
+      - "You have a large existing SaaS stack that must run in many targets: Tensor9 or Omnistrate."
+      - "You have one or two customer installs and engineers who know AWS: build it yourself with CloudFormation or Terraform."
+      - "You host the app for your own users in your own cloud account: you do not need a BYOC tool. Use a hosting platform. For the difference between hosted SaaS, BYOC and self-hosted delivery, read our page about BYOC deployments on AWS."
+  - heading: "Host your own AI app, or deploy it into your customers' AWS accounts?"
+    paragraphs:
+      - "If your AI app serves your own users, host it yourself. Use a hosting platform or your own cloud account. You pay for the infrastructure, you hold the data, and you ship updates when you want."
+      - "If each business customer wants the app and its data in its own AWS account, deploy the app into that account. The customer pays AWS, and you still decide when each customer gets a new release. This is the job of a BYOC tool such as Deployz."
+      - "Before you choose, check the runtime. Deployz deploys one Linux x86-64 container image. It does not support GPU workloads, so the app must call its model through an API, not run the model in the container."
 faq:
-  - question: "Is this the real hub?"
-    answer: "No. This is fixture copy for the layout."
+  - question: "What is a BYOC deployment platform?"
+    answer: "A tool that deploys a software vendor's app into the cloud account of each customer and keeps it updated. The customer owns the account and pays the cloud bill. The vendor controls the releases."
+  - question: "Which of these tools work without Kubernetes?"
+    answer: "Deployz runs the app on Amazon ECS on Fargate. Alien, Distr, Nuon and Tensor9 also have options without Kubernetes. Northflank, LocalOps, Ryvn and Replicated use a Kubernetes cluster. The table shows the details for each tool."
+  - question: "Which BYOC tools show a public price?"
+    answer: "Deployz, Alien, Distr, LocalOps, Northflank, Omnistrate and Replicated show prices on their sites. Nuon, Ryvn and Tensor9 do not. The units are different, so compare the cost for your number of customers."
+  - question: "Is Deployz SOC 2 certified?"
+    answer: "No. Deployz is not SOC 2 or ISO 27001 certified. A SOC 2 Type II examination is planned. The table shows what the other tools state about their own certifications."
+  - question: "Why is Flightcontrol not in the main table?"
+    answer: "Flightcontrol deploys apps into your own AWS accounts. It does not deploy into the AWS accounts of your customers, so it does a different job."

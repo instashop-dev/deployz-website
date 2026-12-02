@@ -1,0 +1,22 @@
+# Flightcontrol. Tier C: it deploys into the user's own AWS accounts, not into customer accounts.
+# Facts from Flightcontrol's own pages, checked 2026-12-02. On that date www.flightcontrol.dev redirected
+# to ravion.com, and the pricing and docs pages said that Ravion is the successor to Flightcontrol.
+slug: flightcontrol
+name: Flightcontrol
+url: https://www.flightcontrol.dev
+tier: C
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: A platform that deploys your apps into your own AWS accounts, on Amazon ECS with Fargate or EC2. It is not a tool to deploy into the AWS accounts of your customers. Its site names Ravion as its successor.
+bestFor:
+  - Teams that host their own app in their own AWS account and want deploys from Git
+notIdealFor:
+  - Vendors that must deploy into the AWS account of each customer
+facts:
+  clouds: { value: "AWS, in the user's own AWS accounts", source: https://www.flightcontrol.dev/llms.txt }
+  runtime: { value: "Containers on Amazon ECS (Fargate or EC2), Lambda functions and static sites", source: https://www.flightcontrol.dev/docs/concepts/services }
+  accessModel: { value: "An IAM role that Flightcontrol assumes, created by a CloudFormation stack", source: https://www.flightcontrol.dev/docs/security }
+  priceModel: { value: "Monthly plan plus a fee for each service above the plan limit. AWS bills the infrastructure", source: https://www.flightcontrol.dev/pricing }
+  priceFrom: { value: "Free single-user plan. Starter $97 a month with 5 services", unitPrice: 97, unit: month, source: https://www.flightcontrol.dev/pricing }
+  certifications: { value: "States SOC 2 Type II compliance", source: https://www.flightcontrol.dev/docs/security }
