@@ -1,0 +1,14 @@
+---
+// Shown only on the local dev server, on draft compare pages. Production builds do not build drafts.
+interface Props {
+  show: boolean;
+}
+
+const { show } = Astro.props;
+---
+
+{show && (
+  <p class="mb-6 rounded-lg border border-border-strong px-4 py-3 text-[15px] text-foreground" data-draft-notice>
+    Draft preview. This page shows only on the local dev server. It is not in the production build, the sitemap or the llms files.
+  </p>
+)}

@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { getVisiblePosts, isPublished } from '@/lib/blog';
-import { postIndexLine } from '@/lib/llms';
+import { getPublishedComparePages } from '@/lib/compare';
+import { compareIndexLine, postIndexLine } from '@/lib/llms';
 import { BASE_PRICE, DOCS_URL, ENVIRONMENT_PRICE, SUPPORT_EMAIL } from '@/lib/site';
 
 /*
@@ -10,7 +11,11 @@ import { BASE_PRICE, DOCS_URL, ENVIRONMENT_PRICE, SUPPORT_EMAIL } from '@/lib/si
  */
 export async function GET({ site }: APIContext) {
   const posts = (await getVisiblePosts()).filter((post) => isPublished(post));
+  const comparePages = await getPublishedComparePages();
   const abs = (path: string) => new URL(path, site).href;
+  // The Comparisons section shows only when a compare page is published.
+  const comparisons =
+    comparePages.length > 0 ? `\n## Comparisons\n\n${comparePages.map((entry) => compareIndexLine(entry, site!)).join('\n')}\n` : '';
   const text = `# Deployz
 
 > Deployz helps software vendors deploy their application into their customers' AWS accounts. The vendor connects GitHub, configures the application, and sends the customer an install link. The customer approves the Deployz connector in their own AWS account, and the application runs there. AWS is the supported cloud.
@@ -31,14 +36,14 @@ Pricing: $${BASE_PRICE} a month plus $${ENVIRONMENT_PRICE} a month for each bill
 
 - [Deployz documentation](${abs(DOCS_URL)}): requirements, guides, troubleshooting and the vendor API.
 - [Documentation index for AI assistants](${abs(`${DOCS_URL}/llms.txt`)})
-
+${comparisons}
 ## Blog
 
 ${posts.map((post) => postIndexLine(post, site!)).join('\n') || '- No articles are published yet.'}
 
 ## Optional
 
-- [Full text of all blog articles](${abs('/llms-full.txt')})
+- [Full text of all blog articles${comparePages.length > 0 ? ' and comparison pages' : ''}](${abs('/llms-full.txt')})
 - [About Deployz](${abs('/about/')})
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

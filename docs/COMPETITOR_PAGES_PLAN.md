@@ -278,6 +278,14 @@ These rules are mandatory. They protect readers, Deployz and the relation with o
 | 8 | Links: add a "Compare" group to the footer (hub and build vs buy). Link the hub from `/byoc-deployments/`, `/pricing/`, `/use-cases/` "not a fit" text and `/llm-info/`. Link from the blog posts on BYOC models and cost. | `SiteFooter.astro`, the named pages, blog posts |
 | 9 | CTA tracking: give each compare CTA its own `data-cta` value, for example `compare-nuon-signup` and `compare-nuon-readiness`. | compare components |
 
+**Status of tasks 1–7 and 9 (base, December 2026):** done in the repository. Task 8 (links) waits for the first published page. Decisions:
+
+- **Page copy** is in one YAML file for each page in `src/content/compare/`. The competitor facts stay in `src/content/competitors/`. The Deployz column is in `src/lib/compare-facts.ts`. How to add a page: `src/content/compare/README.md`.
+- **One route** (`src/pages/compare/[...slug].astro`) builds the hub and the other pages. The rest parameter lets the build leave out the hub until `hub.yaml` has `draft: false`. Production never has an empty hub.
+- **FAQPage:** compare pages get `FAQPage` data when they show questions, as task 4 says. `SEO_PLAN.md` (task 7) says not to add `FAQPage` for rich results. The site test allows `FAQPage` only on `/compare/` pages and only with the questions that show. Remove it in `src/lib/seo.ts` if the team prefers the `SEO_PLAN.md` rule.
+- **No sources list and no correction line (owner decision, December 2026):** the pages do not have items 11 and 12 of section 5.1. Each competitor fact links to its source in the table cell, with the "Last checked" date at the top of the page.
+- **Fixtures:** `example-platform.yaml`, `deployz-vs-example-platform.yaml` and the text of `hub.yaml` are fake and stay drafts.
+
 ### 8.2 Conflicts with the current site tests
 
 The test "has no editorial markers or unverified claims" in `tests/site.spec.ts` checks the text of each page. Compare pages will fail it in correct cases:

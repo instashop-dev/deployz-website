@@ -1,0 +1,67 @@
+---
+/*
+ * All /compare/ pages: the hub (/compare/, slug undefined) and one page for each other file in
+ * src/content/compare/. A rest parameter lets the hub be left out of the production build until it is
+ * published, so that /compare/ never ships as an empty page. Rules: docs/COMPETITOR_PAGES_PLAN.md and
+ * src/content/compare/README.md.
+ */
+import CompareHub from '@/components/site/compare/CompareHub.astro';
+import ComparePage from '@/components/site/compare/ComparePage.astro';
+import {
+  comparePageTitle,
+  comparePageUrl,
+  getVisibleComparePages,
+  isComparePublished,
+  pageLastModified,
+  type CompareEntry,
+} from '@/lib/compare';
+import { comparePageStructuredData } from '@/lib/seo';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getVisibleComparePages();
+  const hubs = entries.filter((entry) => entry.page.data.format === 'hub');
+  if (hubs.length > 1) throw new Error(`src/content/compare/ has more than one hub: ${hubs.map((entry) => entry.page.id).join(', ')}.`);
+
+  // Links from the hub to the page of each competitor ("vs" or "alternatives").
+  const pageLinks: Record<string, string> = {};
+  for (const { page, competitors } of entries) {
+    if ((page.data.format === 'vs' || page.data.format === 'alternatives') && competitors[0]) {
+      pageLinks[competitors[0].id] ??= comparePageUrl(page);
+    }
+  }
+
+  return entries.map((entry) => ({
+    params: { slug: entry.page.data.format === 'hub' ? undefined : entry.page.id },
+    props: { entry, pageLinks, hasHub: hubs.length > 0 },
+  }));
+}
+
+interface Props {
+  entry: CompareEntry;
+  pageLinks: Record<string, string>;
+  hasHub: boolean;
+}
+
+const { entry, pageLinks, hasHub } = Astro.props;
+const { page } = entry;
+const isDraft = !isComparePublished(entry);
+const path = comparePageUrl(page);
+const isHub = page.data.format === 'hub';
+
+const structuredData = comparePageStructuredData({
+  path,
+  name: comparePageTitle(page),
+  description: page.data.description,
+  dateModified: pageLastModified(entry),
+  faq: page.data.faq,
+});
+
+// The breadcrumb names /compare/ only when the hub is built, so that it never points to a missing page.
+const hubCrumb = { name: 'Compare', path: '/compare/' };
+const breadcrumbs = isHub ? [hubCrumb] : [...(hasHub ? [hubCrumb] : []), { name: comparePageTitle(page), path }];
+---
+
+<Base title={comparePageTitle(page)} description={page.data.description} noindex={isDraft} structuredData={structuredData} breadcrumbs={breadcrumbs}>
+  {isHub ? <CompareHub entry={entry} isDraft={isDraft} pageLinks={pageLinks} /> : <ComparePage entry={entry} isDraft={isDraft} />}
+</Base>

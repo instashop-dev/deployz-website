@@ -1,0 +1,94 @@
+---
+/*
+ * Price comparison (docs/COMPETITOR_PAGES_PLAN.md, section 5.4). One example vendor on every page.
+ * The Deployz numbers come from src/lib/site.ts. A competitor total is calculated only when its public
+ * unit is "deployment" or "environment"; the formula shows. Usage prices show the unit, not a total.
+ * Contract prices and missing prices show "Not public". AWS charges are separate for every option.
+ */
+import { formatDate, isoDate } from '@/lib/blog';
+import { shownFact, type Competitor } from '@/lib/compare';
+import { DEPLOYZ_EXAMPLE_TOTAL, DEPLOYZ_FACTS, EXAMPLE_ENVIRONMENTS, TOTAL_UNITS } from '@/lib/compare-facts';
+import { BASE_PRICE, ENVIRONMENT_PRICE } from '@/lib/site';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  competitors: Competitor[];
+}
+
+const { competitors } = Astro.props;
+const money = (value: number) => `$${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+
+const rows = competitors.map((competitor) => {
+  const fact = shownFact(competitor, 'priceFrom');
+  const name = competitor.data.name;
+  if (!fact) return { competitor, fact, total: `Not public. Contact ${name}.` };
+  if (fact.unit && TOTAL_UNITS.includes(fact.unit) && fact.unitPrice !== undefined) {
+    return { competitor, fact, total: `${EXAMPLE_ENVIRONMENTS} × ${money(fact.unitPrice)} = ${money(EXAMPLE_ENVIRONMENTS * fact.unitPrice)} a month` };
+  }
+  if (fact.unit === 'contract') return { competitor, fact, total: `Not public. Contact ${name}.` };
+  if (fact.unit === 'vcpu-hour' || fact.unit === 'gb-hour') return { competitor, fact, total: 'Depends on the size of the app' };
+  return { competitor, fact, total: 'No direct total: a different price unit' };
+});
+
+const checked = competitors.length > 0 ? new Date(Math.min(...competitors.map((competitor) => competitor.data.lastChecked.getTime()))) : undefined;
+const minWidth = 200 + 260 * 2;
+const linkClass = 'inline-flex min-h-11 items-center text-brand underline underline-offset-3 hover:text-brand-hover';
+---
+
+<div>
+  <SectionHeading id="price-title" title="Price comparison">
+    Example: a vendor with {EXAMPLE_ENVIRONMENTS} customer environments, one web service and one PostgreSQL database.
+  </SectionHeading>
+  <div
+    class="mt-8 overflow-x-auto rounded-xl border border-border"
+    role="region"
+    aria-labelledby="price-caption"
+    tabindex="0"
+    data-scroll-container
+  >
+    <table class="w-full border-collapse text-left text-[15px] leading-[1.55]" style={`min-width: ${minWidth}px`}>
+      <caption id="price-caption" class="caption-top px-4 py-3 text-left text-[14px] text-subtle">
+        Monthly platform price for {EXAMPLE_ENVIRONMENTS} customer environments, without AWS charges.
+        {checked && <> Competitor prices checked on <time datetime={isoDate(checked)}>{formatDate(checked)}</time>.</>}
+      </caption>
+      <thead>
+        <tr class="border-y border-border bg-surface-subtle">
+          <th scope="col" class="w-[200px] px-4 py-3 font-semibold text-foreground">Product</th>
+          <th scope="col" class="px-4 py-3 font-semibold text-foreground">Public price</th>
+          <th scope="col" class="px-4 py-3 font-semibold text-foreground">Example total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="border-b border-border align-top">
+          <th scope="row" class="px-4 py-3 font-medium text-foreground">Deployz</th>
+          <td class="px-4 py-3 text-muted-foreground">{DEPLOYZ_FACTS.priceFrom.value}</td>
+          <td class="px-4 py-3 text-muted-foreground" data-price-total="deployz">
+            {money(BASE_PRICE)} + {EXAMPLE_ENVIRONMENTS} × {money(ENVIRONMENT_PRICE)} = {money(DEPLOYZ_EXAMPLE_TOTAL)} a month
+          </td>
+        </tr>
+        {rows.map(({ competitor, fact, total }) => (
+          <tr class="border-b border-border align-top last:border-b-0">
+            <th scope="row" class="px-4 py-3 font-medium text-foreground">{competitor.data.name}</th>
+            {fact ? (
+              <td class="px-4 py-3 text-muted-foreground" data-competitor-fact>
+                {fact.value}{' '}
+                <a href={fact.source} class={linkClass} aria-label={`Source for ${competitor.data.name}: public price`} rel="noopener">Source</a>
+              </td>
+            ) : (
+              <td class="px-4 py-3 text-subtle">Not public</td>
+            )}
+            <td class="px-4 py-3 text-muted-foreground" data-price-total={competitor.id}>{total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-6 max-w-[720px] text-[15px] text-muted-foreground">
+    AWS charges are separate for every option. The customer pays them to AWS. A tool that creates a Kubernetes cluster in each customer
+    account also adds the AWS cost of that cluster.
+  </p>
+  <p class="mt-2 flex flex-wrap gap-x-6 text-[15px]">
+    <a href="https://aws.amazon.com/pricing/" class={linkClass} rel="noopener">AWS pricing</a>
+    <a href="https://aws.amazon.com/eks/pricing/" class={linkClass} rel="noopener">Amazon EKS pricing</a>
+  </p>
+</div>

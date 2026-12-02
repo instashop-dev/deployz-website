@@ -15,5 +15,10 @@ const { title, id = 'cta-title', cta = 'closing' } = Astro.props;
     <h2 id={id} class="text-h2 mx-auto max-w-[760px]">{title}</h2>
     <p class="text-lead mx-auto mt-5 max-w-[580px] text-muted-foreground"><slot /></p>
     <a class="btn btn-primary btn-lg mt-8" href={SIGNUP_URL} data-cta={cta}>{CTA_LABEL}</a>
+    {Astro.slots.has('secondary') && (
+      <div class="mt-4 flex justify-center">
+        <slot name="secondary" />
+      </div>
+    )}
   </div>
 </section>
