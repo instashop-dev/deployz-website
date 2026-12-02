@@ -152,6 +152,7 @@ Do these tasks in order. Each task names the files to change and the check that 
     - If the team wants to block training crawlers but allow AI search crawlers, list each crawler by its user agent. Record the decision and the date in `robots.txt` comments.
     - Optional: add `/llms.txt` with a short product summary and links to the docs pages. It costs little. Its effect is not proven, so do not expect results from it.
     - Status (25 November 2026): done. `/llms.txt` lists the product pages, the docs and each published post. `/llms-full.txt` has the full text of the posts. Each post also has a Markdown copy at `/blog/<slug>.md`. These text copies send `X-Robots-Tag: noindex` so that search engines index only the HTML page (`public/_headers`). The robots policy is not changed.
+    - Status (2 December 2026): `/llm-info/` is added. It is one HTML page of official facts for AI assistants: summary, quick facts, steps, AWS resources, compatibility, pricing, security, a comparison, common questions, notes on how to describe Deployz, and links. Search engines can index it. Every fact on it must also be on a product page. When a product fact changes, change `src/pages/llm-info.astro` too and set its `LAST_UPDATED` date. `/llms.txt` and the footer link to it.
 
 14. **Watch performance.**
     - The site is fast now. Keep it fast. Check Core Web Vitals in GSC each month.

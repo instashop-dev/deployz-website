@@ -14,6 +14,7 @@ const coreRoutes = [
   { path: '/pricing', label: 'pricing' },
   { path: '/use-cases', label: 'use-cases' },
   { path: '/about', label: 'about' },
+  { path: '/llm-info', label: 'llm-info' },
   { path: '/byoc-deployments', label: 'byoc-deployments' },
   { path: '/deploy-saas-to-customer-aws', label: 'deploy-saas-to-customer-aws' },
   { path: '/privacy', label: 'privacy' },
@@ -510,6 +511,7 @@ test.describe('public design-system contract', () => {
       'dist/pricing/index.html',
       'dist/use-cases/index.html',
       'dist/about/index.html',
+      'dist/llm-info/index.html',
       'dist/byoc-deployments/index.html',
       'dist/deploy-saas-to-customer-aws/index.html',
       'dist/privacy/index.html',
@@ -708,5 +710,24 @@ test.describe('Answer-engine contract', () => {
       expect(text, route.path).toContain(`https://deployz.dev${route.path.replace(/\/$/, '.md')}`);
       expect(blog.blogPost.map((item: { url: string }) => new URL(item.url).pathname), route.path).toContain(route.path);
     }
+  });
+
+  test('publishes the information page for AI assistants with the current facts', async ({ page, request }) => {
+    const llms = await (await request.get('/llms.txt')).text();
+    expect(llms).toContain('https://deployz.dev/llm-info/');
+
+    await page.goto('/llm-info/');
+    await expect(page).toHaveTitle('Deployz Facts for AI Assistants and LLMs');
+    await expect(page.locator('footer a[href="/llm-info/"]')).toHaveCount(1);
+    await expect(page.locator('main time[datetime]').first()).toHaveAttribute('datetime', /^\d{4}-\d{2}-\d{2}$/);
+
+    // The prices come from src/lib/site.ts, the same constants that the pricing page uses.
+    const siteSource = await readFile('src/lib/site.ts', 'utf8');
+    const price = (name: string) => siteSource.match(new RegExp(`export const ${name} = ([0-9]+);`))![1];
+    const info = await page.locator('main').innerText();
+    expect(info).toContain(`$${price('BASE_PRICE')} a month plus $${price('ENVIRONMENT_PRICE')} a month`);
+
+    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((block) => JSON.parse(block));
+    expect(blocks.map((data) => data['@type'])).toEqual(expect.arrayContaining(['AboutPage', 'BreadcrumbList']));
   });
 });
