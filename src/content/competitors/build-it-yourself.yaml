@@ -1,6 +1,6 @@
 # "Build it yourself": a homemade customer-deployment platform on AWS (tier D).
-# Used by /compare/build-vs-buy-byoc/ and the hub table. Each fact links to the AWS (or Terraform)
-# documentation that supports it. Do not add a fact without a source.
+# Used by /compare/build-vs-buy-byoc/ and the hub table (a column that links to that page). Each fact
+# links to the AWS (or Terraform) documentation that supports it. Do not add a fact without a source.
 slug: build-it-yourself
 name: Build it yourself
 url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html

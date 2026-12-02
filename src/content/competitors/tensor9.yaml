@@ -1,0 +1,25 @@
+# Tensor9. Facts from Tensor9's own pages, checked 2026-12-02. tensor9.com/llms.txt returned 404.
+slug: tensor9
+name: Tensor9
+url: https://tensor9.com
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: A platform that compiles an existing SaaS stack for each target environment. The vendor keeps one codebase, and Tensor9 maps managed services to the matching services of each target.
+bestFor:
+  - Vendors with a large existing SaaS stack that must run in many clouds or on-premises
+  - Vendors whose regulated customers want to control access and maintenance windows
+notIdealFor:
+  - Small teams that want a public price and want to start without a sales call
+facts:
+  clouds: { value: "AWS, Google Cloud, Azure and a customer Kubernetes cluster", source: https://docs.tensor9.com/byoc/fundamentals/how-tensor9-works.md }
+  runtime: { value: "An existing stack in Terraform or OpenTofu, CloudFormation, Kubernetes or Helm, or Docker Compose, compiled for each target", source: https://docs.tensor9.com/byoc/fundamentals/how-tensor9-works.md }
+  kubernetes: { value: "No. Tensor9 also works without Kubernetes", source: https://www.tensor9.com/product-byoc/ }
+  inCustomerAccount: { value: "A Tensor9 appliance in the customer environment", source: https://docs.tensor9.com/byoc/fundamentals/how-tensor9-works.md }
+  accessModel: { value: "Outbound connections only. Read-only access in steady state. Elevated access is time-limited and needs customer approval", source: https://docs.tensor9.com/byoc/fundamentals/security-model.md }
+  approval: { value: "The customer sets maintenance windows, approvals and access scope", source: https://www.tensor9.com/product-byoc/ }
+  updates: { value: "The vendor pushes updates from one place. Each customer sets its maintenance windows", source: https://www.tensor9.com/product-byoc/ }
+  priceModel: { value: "Subscription. No public price", source: https://tensor9.com/pricing }
+  freeStart: { value: "The first onboarding week (stack analysis) is free, with no contract", source: https://tensor9.com/pricing }
+  certifications: { value: "States SOC 2 Type II certification", source: https://docs.tensor9.com/byoc/fundamentals/security-model.md }
