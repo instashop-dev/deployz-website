@@ -1,0 +1,69 @@
+# "Deployz vs Nuon" (docs/COMPETITOR_PAGES_PLAN.md, sections 3.4, 4 and 5.1). Nuon facts are in
+# src/content/competitors/nuon.yaml. Claims report: docs/compare-claims/deployz-vs-nuon.md.
+slug: deployz-vs-nuon
+format: vs
+draft: false
+title: "Deployz vs Nuon: one container on AWS vs a multi-cloud BYOC platform"
+seoTitle: "Deployz vs Nuon: One Container on AWS vs Multi-Cloud BYOC"
+description: "Deployz deploys one container app into customer AWS accounts. Nuon installs Terraform, Helm or Pulumi apps on AWS, Azure and Google Cloud."
+shortAnswer: "Choose Deployz if your app is one container, your customers use AWS, and you want a public price and no infrastructure code to write. Choose Nuon if your customers use Azure or Google Cloud too, your app needs Terraform, Helm or many components, or you want an open-source control plane that you can host yourself. Both use an outbound-only agent in the customer account."
+competitors:
+  - nuon
+sections:
+  - heading: "Do I need Kubernetes in each customer account?"
+    paragraphs:
+      - "Deployz runs the app on Amazon ECS on Fargate. The vendor and the customer do not operate a cluster. The customer account gets a dedicated VPC, ECS, a load balancer, an S3 bucket and only the optional resources that the app needs."
+      - "Nuon does not always need Kubernetes. Some of its managed sandboxes create an EKS, AKS or GKE cluster, and most of its example apps use one. Nuon also has minimal sandboxes, for example AWS Min, that create no cluster. With the AWS Min sandbox, the vendor defines the runtime in Terraform components. Nuon's example apps include an Amazon ECS app and an AWS Lambda app that use it."
+    chooseDeployz: "your app is one container and you want ECS on Fargate without infrastructure code to write."
+    chooseOther: "your app already runs on Kubernetes, or you want to choose and define the runtime yourself."
+  - heading: "Who writes the infrastructure code?"
+    paragraphs:
+      - "Deployz reads your GitHub repository, reports blockers and builds a versioned release. A rule-based compiler creates only the supported AWS resources. You do not write Terraform, CloudFormation or a Helm chart. The limits are strict: one Linux x86-64 image, PostgreSQL or MySQL only, no message brokers and no existing customer VPCs."
+      - "With Nuon, you describe the app as components: Terraform, Pulumi, Helm charts, Kubernetes manifests or container images. This takes more setup work, but almost any stack that you can describe in these tools can be installed. Nuon can also use an existing customer VPC."
+    chooseDeployz: "your app fits the Deployz limits and you do not want to maintain infrastructure code for customer installs."
+    chooseOther: "your app has many services, images or managed services that Deployz does not support, or you already have Terraform or Helm for it."
+  - heading: "How does the customer approve access?"
+    paragraphs:
+      - "Both products use the same basic model. The customer runs a stack in their own cloud account with their own credentials. An agent in the account calls out to the vendor's control plane. Neither product needs inbound connections or customer access keys."
+      - "With Deployz, the customer launches the connector as a CloudFormation stack in the AWS console. The connector is a Lambda function and a role with a permissions boundary. The install link shows the AWS resources, an AWS cost estimate and each IAM action before the customer connects."
+      - "With Nuon, the stack is CloudFormation or Terraform on AWS, Bicep or Terraform on Azure, and Terraform on Google Cloud. The runner uses separate provision, maintenance and deprovision roles. Break-glass access is off until the customer turns it on, and the customer can turn off the runner."
+    chooseDeployz: "your customer wants an AWS cost estimate and a plain list of each IAM action on the install page before they approve."
+    chooseOther: "your customer wants separate roles for each operation, or break-glass access that they control."
+  - heading: "How do updates and day-2 operations work?"
+    paragraphs:
+      - "In Deployz, the vendor starts each update and can roll back, in the dashboard or through the Deployz API. If a new version fails its health check, the previous version keeps running. A rollback does not reverse database migrations."
+      - "Nuon has more day-2 controls. A push to an app branch rolls out to ordered install groups, and each group can stop for a plan approval. The vendor can roll back an install to an earlier app config version. Nuon also has scheduled drift detection and release windows. Its pricing page lists drift and release windows in the Enterprise plan."
+    chooseDeployz: "you want simple updates and rollbacks for each customer environment."
+    chooseOther: "you need staged rollouts, plan approvals, drift detection or release windows across many installs."
+  - heading: "Can I host the control plane myself?"
+    paragraphs:
+      - "Nuon is open source under the AGPL-3.0 license. You can use Nuon Cloud, run the control plane in your own AWS or Google Cloud account, or self-host it. A paid license is for support."
+      - "Deployz is a hosted service. The app in the customer account uses standard AWS services and no proprietary runtime, so it can keep running if you stop using Deployz. Future deployments then become your job, and the default deployz.dev URL and the Deployz image registry still depend on Deployz."
+    chooseDeployz: "you do not want to operate a control plane."
+    chooseOther: "you must run the control plane in your own infrastructure or want to change its source code."
+whenOtherBetter:
+  - "Your customers use Azure or Google Cloud."
+  - "Your app has many container images or services, or it already ships as a Helm chart or Terraform."
+  - "Your app needs Kafka, RabbitMQ, GPUs, ARM64 images or a database other than PostgreSQL and MySQL."
+  - "You must install into an existing customer VPC."
+  - "You need staged rollouts, drift detection or release windows across many installs."
+  - "You want an open-source control plane that you can host yourself."
+whenDeployzBetter:
+  - "Your app is one Linux x86-64 container and your customers use AWS."
+  - "You do not want to write or maintain Terraform, Helm or Kubernetes for customer installs."
+  - "You want a public price that you can calculate before you talk to sales."
+  - "Your customer wants an AWS cost estimate and a plain list of each IAM action on the install page before they approve."
+  - "You want a readiness report on your repository that lists blockers before you build or deploy anything."
+moving:
+  - "Deployz needs a Dockerfile that builds one Linux x86-64 image, a web or API service that answers HTTP requests, and a passing health check. Optional resources are PostgreSQL 16 or MySQL 8.0 and a Redis-compatible cache. Each environment also gets an S3 bucket for file storage."
+  - "If your Nuon app uses a Helm chart or Kubernetes manifests, Deployz builds the container image from your Dockerfile and does not use the chart. Settings move to environment variables in the Deployz application configuration, with values set by you or by the customer."
+  - "Deployz has no tool to import a Nuon app or its installs. Each customer launches the Deployz connector in their AWS account, and Deployz creates new infrastructure there. Plan how to move data from the old install yourself."
+faq:
+  - question: "Is Nuon free?"
+    answer: "Nuon has an open-source version under the AGPL-3.0 license, and a free trial on Nuon Cloud without a credit card. The Enterprise price is not public. Deployz has a free evaluation, then $49 a month plus $19 a month for each billable customer environment."
+  - question: "Does Nuon need Kubernetes?"
+    answer: "Not always. Some of Nuon's managed sandboxes create EKS, AKS or GKE, but its minimal sandboxes, for example AWS Min, create no cluster. Then the vendor defines the runtime, for example ECS, in Terraform. Deployz always uses ECS on Fargate and never needs a Kubernetes cluster."
+  - question: "Do Deployz and Nuon need access keys to the customer account?"
+    answer: "No. Both use an agent in the customer account that calls out to the control plane. The customer installs it with their own credentials."
+  - question: "Is Deployz or Nuon SOC 2 certified?"
+    answer: "Deployz is not SOC 2 or ISO 27001 certified. A SOC 2 Type II examination is planned. Nuon says on its pricing page that its SOC 2 Type I and Type II audit is underway."
