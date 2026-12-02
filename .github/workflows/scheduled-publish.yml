@@ -57,6 +57,9 @@ jobs:
         name: Blog lint
         run: npm run blog:lint
       - if: steps.due.outputs.slugs != ''
+        name: Compare lint
+        run: npm run compare:lint
+      - if: steps.due.outputs.slugs != ''
         name: Build and deploy
         run: npm run deploy
         env:

@@ -1,0 +1,28 @@
+# FIXTURE. Not a real product. It proves the compare base: the schema, the draft rules, the lint and
+# the page layout. Keep `draft: true`. Do not link to it. Copy it to start a real competitor file
+# (docs/COMPETITOR_PAGES_PLAN.md, section 6, and src/content/compare/README.md).
+slug: example-platform
+name: Example Platform
+url: https://example.com
+tier: A
+draft: true
+lastChecked: 2026-12-02
+checkedBy: Fixture reviewer
+summary: A fictional BYOC platform. It exists only to test the compare page layout.
+bestFor:
+  - Fictional teams whose customers use many clouds
+  - Fictional teams that already ship a Helm chart
+notIdealFor:
+  - Fictional teams that do not want a cluster in each customer account
+facts:
+  clouds: { value: "AWS, Google Cloud and Azure (fixture value)", source: https://example.com/docs/clouds }
+  runtime: { value: "Helm charts on Kubernetes (fixture value)", source: https://example.com/docs/install }
+  kubernetes: { value: "Yes (fixture value)", source: https://example.com/docs/install }
+  inCustomerAccount: { value: "A Kubernetes cluster and an agent (fixture value)", source: https://example.com/docs/architecture }
+  accessModel: { value: "Outbound-only agent (fixture value)", source: https://example.com/docs/security }
+  approval: { value: "The customer runs an install script (fixture value)", source: https://example.com/docs/install }
+  updates: { value: "Release channels with rollbacks (fixture value)", source: https://example.com/docs/updates }
+  priceModel: { value: "For each deployment (fixture value)", source: https://example.com/pricing }
+  priceFrom: { value: "$100 a month for each deployment (fixture value)", unitPrice: 100, unit: deployment, source: https://example.com/pricing }
+  freeStart: { value: "14-day trial (fixture value)", source: https://example.com/pricing }
+  certifications: { value: "Holds a security report (fixture value)", source: https://example.com/trust }

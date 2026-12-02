@@ -10,7 +10,7 @@
 #   - the author is the account in the repository variable CONTENT_ENGINE_ACTOR, if that is set
 #   - every changed file is a blog post (src/content/blog/*.md), its illustration (src/content/blog/*.svg,
 #     checked for scripts and external references by the blog lint) or its social image (public/og/blog/*.png)
-#   - unit tests, blog lint, type check, build and browser tests pass
+#   - unit tests, blog lint, compare lint, type check, build and browser tests pass
 #
 # Setup: a repository admin sets the variables above and the secrets CLOUDFLARE_API_TOKEN
 # (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID. A merge made with GITHUB_TOKEN does not start
@@ -68,6 +68,8 @@ jobs:
         run: npm run test:blog
       - name: Blog lint
         run: npm run blog:lint
+      - name: Compare lint
+        run: npm run compare:lint
       - name: Type check
         run: npm run check
       - name: Install the Playwright browser

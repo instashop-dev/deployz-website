@@ -1,0 +1,21 @@
+# The hub at /compare/ (format: hub). FIXTURE COPY: replace all text before you publish.
+# While `draft: true`, /compare/ is not built in production (src/lib/compare.ts).
+slug: hub
+format: hub
+draft: true
+title: "BYOC deployment platforms compared (fixture)"
+seoTitle: "BYOC Deployment Platforms Compared (fixture)"
+description: "Fixture hub. It shows the layout of the /compare/ category page. Replace this text before you publish the hub."
+shortAnswer: "This is fixture text for the hub. A real hub says which tool fits which team, with Deployz for one container on AWS."
+competitors:
+  - example-platform
+criteria:
+  - name: "Clouds"
+    text: "Fixture text. Which clouds your customers use."
+  - name: "Runtime"
+    text: "Fixture text. What your app is: one container, many services or a Helm chart."
+  - name: "Setup effort"
+    text: "Fixture text. What the vendor must write before the first install."
+faq:
+  - question: "Is this the real hub?"
+    answer: "No. This is fixture copy for the layout."
