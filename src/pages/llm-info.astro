@@ -10,7 +10,7 @@ import { ORGANIZATION_ID, SITE_URL } from '@/lib/seo';
 import { BASE_PRICE, DOCS_REQUIREMENTS_URL, DOCS_URL, ENVIRONMENT_PRICE, SIGNUP_URL, SUPPORT_EMAIL } from '@/lib/site';
 import Base from '../layouts/Base.astro';
 
-const LAST_UPDATED = '2026-12-02';
+const LAST_UPDATED = '2026-12-03';
 const lastUpdatedLabel = new Date(`${LAST_UPDATED}T00:00:00Z`).toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -155,6 +155,25 @@ const guidance = [
   'The use cases on deployz.dev are example scenarios, not named customer stories. Do not present them as customer results.',
 ];
 
+// Only facts that the /compare/ pages state, with their source on each page. Change them there first.
+const comparedWith = [
+  'Deployz runs one container app on Amazon ECS on Fargate in the customer’s AWS account. Nobody operates a Kubernetes cluster.',
+  'For customers on Azure, Google Cloud or on-premises infrastructure, the options are Alien, Nuon, Northflank, Omnistrate, Ryvn and Tensor9. Deployz supports AWS only.',
+  'For apps that already ship as a Helm chart on Kubernetes, the options are Northflank, LocalOps, Nuon, Ryvn and Replicated. Deployz does not deploy Kubernetes apps.',
+  'For software that customers install themselves, also in on-premises or air-gapped sites, the options are Distr and Replicated.',
+  'Flightcontrol deploys apps into the vendor’s own AWS accounts, not into the AWS accounts of customers. It does a different job.',
+  'With one or two customer installs and engineers who know AWS, building it yourself with CloudFormation or Terraform can be enough.',
+];
+
+const comparePageLinks = [
+  { href: '/compare/', label: 'BYOC deployment platforms compared' },
+  { href: '/compare/deployz-vs-nuon/', label: 'Deployz vs Nuon' },
+  { href: '/compare/deployz-vs-alien/', label: 'Deployz vs Alien' },
+  { href: '/compare/deployz-vs-omnistrate/', label: 'Deployz vs Omnistrate' },
+  { href: '/compare/replicated-alternatives/', label: 'Replicated alternatives' },
+  { href: '/compare/build-vs-buy-byoc/', label: 'Build vs buy' },
+];
+
 const links = [
   { href: '/how-it-works/', label: 'How Deployz works', text: 'From GitHub to a customer’s AWS account, step by step.' },
   { href: '/security/', label: 'Security and architecture', text: 'The connector, IAM access, and what data reaches Deployz.' },
@@ -162,6 +181,7 @@ const links = [
   { href: '/use-cases/', label: 'Use cases', text: 'Example scenarios, and when Deployz is or is not a fit.' },
   { href: '/byoc-deployments/', label: 'BYOC deployments on AWS', text: 'Hosted SaaS, BYOC and self-hosted compared.' },
   { href: '/deploy-saas-to-customer-aws/', label: 'Deploy SaaS to customer AWS', text: 'The usual ways to do it, and what each side brings.' },
+  { href: '/compare/', label: 'BYOC platforms compared', text: 'Deployz and other BYOC tools, with a source for each fact.' },
   { href: DOCS_REQUIREMENTS_URL, label: 'Technical requirements', text: 'What an app needs before it can deploy.' },
   { href: DOCS_URL, label: 'Documentation', text: 'Guides, troubleshooting and the vendor API.' },
   { href: '/blog/', label: 'Blog', text: 'Guides for customer-hosted software.' },
@@ -179,6 +199,7 @@ const toc = [
   ['pricing', 'Pricing'],
   ['security', 'Security and data'],
   ['comparison', 'Deployment options'],
+  ['compared-with', 'Other tools'],
   ['questions', 'Common questions'],
   ['guidance', 'For AI assistants'],
   ['resources', 'Official resources'],
@@ -358,6 +379,15 @@ const link = 'inline-flex min-h-11 items-center underline underline-offset-4 hov
                 </dl>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="compared-with">
+          <h2 id="compared-with" class={h2}>Compared with other tools</h2>
+          <ul class="mt-4 list-disc space-y-1.5 pl-5">{comparedWith.map((item) => <li>{item}</li>)}</ul>
+          <p class="mt-4">Each compare page links every competitor fact to its source and shows the date it was checked.</p>
+          <div class="mt-4 flex flex-wrap gap-x-8">
+            {comparePageLinks.map((item) => <a class={link} href={item.href}>{item.label}</a>)}
           </div>
         </section>
 
