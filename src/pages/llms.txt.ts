@@ -19,6 +19,7 @@ Pricing: $${BASE_PRICE} a month plus $${ENVIRONMENT_PRICE} a month for each bill
 
 ## Product
 
+- [Official information about Deployz](${abs('/llm-info/')}): quick facts, compatibility, pricing, security and how to describe Deployz accurately.
 - [How Deployz works](${abs('/how-it-works/')}): from GitHub to a customer's AWS account, step by step.
 - [Security and architecture](${abs('/security/')}): what the connector can do, and what data reaches Deployz.
 - [Pricing](${abs('/pricing/')}): plan prices, billable environments and the free evaluation.
