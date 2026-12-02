@@ -49,10 +49,10 @@ export const DEPLOYZ_FACTS: Record<FactKey, { value: string; source: string }> =
   runtime: { value: 'One Linux x86-64 container image on Amazon ECS on Fargate', source: '/llm-info/' },
   kubernetes: { value: 'No. The vendor and the customer do not operate a cluster', source: '/llm-info/' },
   inCustomerAccount: {
-    value: 'A dedicated VPC, ECS on Fargate, a load balancer, the optional resources the app needs, and the Deployz connector',
+    value: 'A dedicated VPC, ECS on Fargate, a load balancer, an S3 bucket, the optional resources the app needs, and the Deployz connector',
     source: '/llm-info/',
   },
-  accessModel: { value: 'Outbound-only connector over HTTPS. No access keys. Deployz makes no inbound connections', source: '/security/' },
+  accessModel: { value: 'Outbound-only connector over HTTPS. No access keys. Deployz makes no inbound connections', source: '/llm-info/' },
   approval: {
     value: 'The customer launches the connector as a CloudFormation stack in their AWS console. The install link shows the resources, an AWS cost estimate and each IAM action',
     source: '/how-it-works/',
