@@ -1,0 +1,54 @@
+# Replicated (replicated.com). Tier B: Kubernetes distribution for self-hosted and air-gapped installs.
+# Facts from Replicated's own website and documentation, checked on 2026-12-02.
+# Claims report: docs/compare-claims/replicated-alternatives.md.
+slug: replicated
+name: Replicated
+url: https://www.replicated.com
+tier: B
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: A platform to distribute Kubernetes apps to enterprise customers who install them in their own environments, including air-gapped networks. It adds licensing, install tools and compatibility testing.
+bestFor:
+  - Teams that ship a Helm chart to enterprise customers who run the install themselves
+  - Teams whose customers need on-premises or air-gapped installs
+  - Teams that need customer licenses and tests on many Kubernetes distributions
+notIdealFor:
+  - Teams whose app is one container and who do not want Kubernetes in each customer environment
+  - Teams that want to start each customer update themselves, without work from the customer's team
+facts:
+  clouds:
+    value: "Any environment the customer runs: an existing Kubernetes cluster, or a VM or bare-metal server. Online or air-gapped, including on-premises"
+    source: https://docs.replicated.com/intro-replicated
+  runtime:
+    value: "Helm charts on Kubernetes"
+    source: https://docs.replicated.com/intro-replicated
+  kubernetes:
+    value: "Yes. An existing cluster (Helm CLI install), or Embedded Cluster, a Kubernetes distribution based on k0s, on a VM or bare-metal server"
+    source: https://docs.replicated.com/vendor/embedded-overview
+  inCustomerAccount:
+    value: "The vendor's Helm charts on a Kubernetes cluster: the customer's existing cluster, or Embedded Cluster on the customer's VM or server"
+    source: https://docs.replicated.com/intro-replicated
+  accessModel:
+    value: "The customer runs the app in their own environment. Online installs send instance data to the Replicated Vendor Portal. Air-gapped installs send data only in a support bundle that the customer uploads"
+    source: https://docs.replicated.com/vendor/instance-insights-event-data
+  approval:
+    value: "The customer runs the install: Helm CLI commands in an existing cluster, or the Embedded Cluster installer on a VM or server"
+    source: https://docs.replicated.com/intro-replicated
+  updates:
+    value: "Each customer gets releases from a release channel. Helm does not apply updates automatically: the customer runs helm upgrade, and can run helm rollback"
+    source: https://docs.replicated.com/vendor/licenses-about
+  priceModel:
+    value: "Monthly base price plus a monthly fee for each customer license. Enterprise price on request"
+    source: https://www.replicated.com/pricing
+  priceFrom:
+    value: "Builders: $2,000 a month plus $50 a month for each license. Business: $3,000 a month plus $200 a month for each license"
+    unitPrice: 50
+    unit: license
+    source: https://www.replicated.com/pricing
+  freeStart:
+    value: "21-day proof of concept, without production licenses or distribution to customers"
+    source: https://www.replicated.com/pricing
+  certifications:
+    value: "SOC 2 Type 2"
+    source: https://www.replicated.com/security
