@@ -1,0 +1,72 @@
+# "Deployz vs Omnistrate" (docs/COMPETITOR_PAGES_PLAN.md, page 6). Omnistrate facts are in
+# src/content/competitors/omnistrate.yaml. Claims report: docs/compare-claims/deployz-vs-omnistrate.md.
+slug: deployz-vs-omnistrate
+format: vs
+draft: false
+title: "Deployz vs Omnistrate: one container on AWS vs a multi-cloud ISV platform"
+seoTitle: "Deployz vs Omnistrate: AWS container vs multi-cloud"
+description: "Deployz deploys one container app into customer AWS accounts. Omnistrate is a wider platform for ISVs on many clouds, on-premises and air-gapped."
+shortAnswer: "Choose Deployz if your app is one container image and your customers use AWS: it runs on Amazon ECS on Fargate, with no Kubernetes cluster to operate, for a flat public price. Choose Omnistrate if you ship Helm charts, Operators or Terraform to customers on several clouds, on premises or in air-gapped networks, or if you need a platform vendor with a SOC 2 Type II report and ISO 27001 certification today."
+competitors:
+  - omnistrate
+sections:
+  - heading: "Do I need Kubernetes in each customer account?"
+    paragraphs:
+      - "With Deployz, no. Deployz runs the app on Amazon ECS on Fargate in a new, dedicated VPC in the customer AWS account. The vendor and the customer do not operate a cluster. The account also gets a load balancer, the optional resources that the app needs, and the Deployz connector."
+      - "In the Omnistrate BYOC account mode, Omnistrate sets up an EKS, GKE or AKS cluster in the customer account, with a network load balancer and the Omnistrate agent. In the BYOC-K8s mode, the customer supplies the cluster. A cluster lets Omnistrate run Helm charts, Operators and apps with many services. The cluster also adds its own cloud cost in each customer account."
+    chooseDeployz: "your app is one container image and you and your customers do not want to operate Kubernetes."
+    chooseOther: "your app is a Helm chart, an Operator or a set of services that needs Kubernetes."
+  - heading: "Which clouds and environments do my customers use?"
+    paragraphs:
+      - "Deployz supports AWS only. It does not support Azure, Google Cloud, on-premises or air-gapped installs, or existing customer VPCs."
+      - "Omnistrate supports AWS, Google Cloud, Azure, Oracle Cloud and Nebius, plus on-premises and air-gapped environments. It can also run your software as hosted SaaS. If some of your customers use another cloud, or need an install without internet access, Omnistrate covers cases that Deployz does not."
+    chooseDeployz: "all your customers use AWS."
+    chooseOther: "you have customers on Google Cloud, Azure, Oracle Cloud, on premises or in air-gapped networks."
+  - heading: "How much setup does the first customer install need?"
+    paragraphs:
+      - "Deployz starts from the GitHub repository. It reads the repository, reports what passed and what blocks a deployment, and builds a versioned release from the Dockerfile. A rule-based compiler creates the AWS infrastructure. The vendor does not write Terraform, CloudFormation or a Helm chart."
+      - "Omnistrate starts from the artifacts that you already have: Docker Compose, Helm charts, Kustomize, Operators or Terraform and OpenTofu. You describe your product to Omnistrate in those formats. This supports a much wider range of software than one container image."
+    chooseDeployz: "you want to go from a Dockerfile to a customer install without infrastructure code."
+    chooseOther: "you already package your software as Helm charts, Operators or Terraform modules."
+  - heading: "What else does the platform do?"
+    paragraphs:
+      - "Deployz does one job: it deploys and updates one container app in each customer AWS account. The vendor starts each update and can roll back, in the dashboard or through the Deployz API."
+      - "Omnistrate is a wider platform. Its Starter plan includes a private-label customer portal, fleet upgrades, observability and an AWS Marketplace listing. Its Growth plan adds usage metering, billing and invoicing, and day-2 operations such as backup, restore and failover. If you need these parts, Omnistrate puts them in one product."
+    chooseDeployz: "you need customer installs and updates on AWS, not a full distribution, billing and marketplace platform."
+    chooseOther: "you want a customer portal, metering, billing and marketplace listings from the same vendor."
+  - heading: "How does the customer approve access?"
+    paragraphs:
+      - "Neither product needs inbound firewall ports in the customer account. Both let the customer onboard an AWS account with a CloudFormation stack."
+      - "With Deployz, the customer launches the connector as a CloudFormation stack in their AWS console. Before that, the install link shows the resources, an AWS cost estimate and each IAM action. Deployz uses no access keys."
+      - "With Omnistrate, the customer onboards the account from a customer portal. On Google Cloud and Azure, the customer uses Cloud Shell. Later, on AWS, the customer can turn vendor access, debug access and infrastructure changes on or off. Omnistrate also has just-in-time cluster access and an optional PrivateLink connection."
+    chooseDeployz: "your customer wants to see each IAM action and an AWS cost estimate before the install."
+    chooseOther: "your customers want PrivateLink or a just-in-time access process for the vendor's support team."
+whenOtherBetter:
+  - "Your customers use Google Cloud, Azure, Oracle Cloud or Nebius, not only AWS."
+  - "You must install on premises or in air-gapped networks."
+  - "Your app is a Helm chart, a Kubernetes Operator or many container images."
+  - "You want a customer portal, usage metering, billing and marketplace listings in the same platform."
+  - "Your customers ask for a platform vendor with a SOC 2 Type II report and ISO 27001 certification. Deployz has neither."
+  - "You also want to offer your software as hosted SaaS from the same platform."
+whenDeployzBetter:
+  - "Your app is one Linux x86-64 container image, and all your customers use AWS."
+  - "You and your customers do not want to operate a Kubernetes cluster in each customer account."
+  - "You want to start from a GitHub repository and a Dockerfile, without Terraform or Helm."
+  - "You want a fixed public price: a base price plus a fixed price for each customer environment."
+  - "Your customer wants to see each IAM action and an AWS cost estimate before they approve the install."
+moving:
+  - "Deployz needs one Linux x86-64 container image built from a Dockerfile, a web or API service that answers HTTP requests, and a health check. Background workers can use the same image."
+  - "Deployz supports PostgreSQL 16 or MySQL 8.0, a Redis-compatible cache and S3 file storage. It does not support message brokers, other databases, GPU or ARM64 images, or existing customer VPCs."
+  - "If you use a Helm chart or Docker Compose file with Omnistrate, the app must fit in one image to move. Deployz does not import Helm charts, Compose files or Terraform modules. It reads your GitHub repository and the Dockerfile."
+  - "Connect GitHub and get a free readiness report before you plan a move. It shows what passes and what blocks a deployment."
+faq:
+  - question: "Is Deployz cheaper than Omnistrate?"
+    answer: "For the example vendor with 5 customer environments, the price comparison on this page shows the Deployz total. The Omnistrate Starter plan starts at $100 a month for each active deployment, so 5 deployments start from $500 a month. Omnistrate Growth uses vCPU-hour prices, and Enterprise prices are not public. Cloud costs are separate for both, and a Kubernetes cluster in each customer account adds its own cost."
+  - question: "Does Deployz support Google Cloud, Azure or on-premises installs like Omnistrate?"
+    answer: "No. Deployz supports AWS only. If your customers need other clouds, on-premises or air-gapped installs, Omnistrate is a better fit."
+  - question: "Can I deploy a Helm chart with Deployz?"
+    answer: "No. Deployz deploys one Linux x86-64 container image on Amazon ECS on Fargate. It does not run Kubernetes, Helm charts or Operators. Omnistrate supports Helm, Operators, Kustomize, Docker Compose and Terraform."
+  - question: "Does Deployz have SOC 2 or ISO 27001 like Omnistrate?"
+    answer: "No. Deployz is not SOC 2 or ISO 27001 certified. A SOC 2 Type II examination is planned. Omnistrate states that it holds SOC 2 Type II and ISO 27001."
+  - question: "Can I try both for free?"
+    answer: "Yes. Deployz has a free evaluation with a readiness report, release builds and one test deployment, with no card and no time limit. Omnistrate gives the first month free with no credit card. AWS charges apply to both."
