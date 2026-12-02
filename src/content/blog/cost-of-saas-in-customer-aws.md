@@ -122,6 +122,8 @@ Deployz charges are separate from AWS charges. They exclude AWS charges and taxe
 
 A billable customer environment is a deployment in a customer's AWS account while it serves the customer. Billing pauses while the environment has failed with nothing running, or while its connector has not checked in for 15 minutes. Test deployments are not billable. A test deployment runs in your own AWS account, so AWS charges for its resources still apply to you.
 
+Other BYOC tools charge for each deployment, for each license, by usage or by contract. To compare their public prices, see [BYOC deployment platforms compared](/compare/). To compare with building the tooling yourself, see [build vs buy](/compare/build-vs-buy-byoc/).
+
 ## What keeps costing after removal?
 
 The Deployz charge stops when removal starts. Removal keeps the database, its credentials, the S3 bucket and the network parts the database uses. They continue to cause AWS charges until someone deletes them. You delete them as a separate step from the Deployz dashboard. Tell your customer this before they install.
