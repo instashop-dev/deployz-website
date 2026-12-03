@@ -17,6 +17,7 @@ export interface Crumb {
 const absolute = (path: string) => new URL(path, SITE_URL).href;
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const SOFTWARE_ID = `${SITE_URL}/#software`;
 
 /*
  * Organization and WebSite data for the home page.
@@ -58,6 +59,7 @@ export function pricingStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': SOFTWARE_ID,
     name: 'Deployz',
     url: absolute('/'),
     applicationCategory: 'DeveloperApplication',
@@ -89,6 +91,56 @@ export function pricingStructuredData() {
       ],
     },
   };
+}
+
+/*
+ * Compare pages (docs/COMPETITOR_PAGES_PLAN.md, section 8.1, task 4): a WebPage about the Deployz
+ * SoftwareApplication, and FAQPage only when the page shows the questions. The BreadcrumbList comes
+ * from Base.astro. Never add Review or AggregateRating data to these pages: a vendor must not rate
+ * its competitors.
+ */
+export function comparePageStructuredData(page: {
+  path: string;
+  name: string;
+  description: string;
+  dateModified?: Date;
+  faq: ReadonlyArray<{ question: string; answer: string }>;
+}) {
+  const url = absolute(page.path);
+  const webPage = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: 'en-US',
+    ...(page.dateModified && { dateModified: page.dateModified.toISOString().slice(0, 10) }),
+    isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Deployz', url: absolute('/') },
+    publisher: { '@type': 'Organization', '@id': ORGANIZATION_ID, name: 'Deployz', url: absolute('/') },
+    about: {
+      '@type': 'SoftwareApplication',
+      '@id': SOFTWARE_ID,
+      name: 'Deployz',
+      url: absolute('/'),
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+    },
+  };
+  if (page.faq.length === 0) return [webPage];
+  return [
+    webPage,
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      url,
+      mainEntity: page.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ];
 }
 
 /** BreadcrumbList data: Home, then each crumb in order. */

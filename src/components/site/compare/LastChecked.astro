@@ -1,0 +1,19 @@
+---
+// The "Last checked" line (plan, section 5.1, item 3): the date of the oldest fact check.
+// Each competitor fact links to its own source in the table.
+import { formatDate, isoDate } from '@/lib/blog';
+
+interface Props {
+  date?: Date;
+  /** What was checked, for example "Competitor facts" or "Facts". */
+  subject?: string;
+}
+
+const { date, subject = 'Competitor facts' } = Astro.props;
+---
+
+{date && (
+  <p class="text-[14px] text-subtle" data-last-checked>
+    {subject} last checked on <time datetime={isoDate(date)}>{formatDate(date)}</time>.
+  </p>
+)}

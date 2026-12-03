@@ -1,0 +1,48 @@
+# Alien (alien.dev). Facts from Alien's own docs, pricing page and llms.txt, checked on 2 December 2026.
+# "Alien" is a common word: pages say "Alien (alien.dev)" on first use.
+slug: alien
+name: Alien
+url: https://alien.dev
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: Alien (alien.dev) deploys and operates a vendor's software in customer environments on AWS, Google Cloud, Azure, Kubernetes and on-premises machines. Prices are for each deployment.
+bestFor:
+  - Vendors whose customers use AWS, Google Cloud, Azure, Kubernetes or their own machines
+  - Vendors whose app has several containers, serverless workers or GPU workloads
+notIdealFor:
+  - Small vendors who want the lowest price for each customer environment on AWS
+facts:
+  clouds:
+    value: "AWS, Google Cloud, Azure, Kubernetes clusters (including EKS, GKE and AKS), and bare metal and on-premises machines"
+    source: https://alien.dev/docs/infrastructure/platforms/deployment-models
+  runtime:
+    value: "A stack described in alien.ts, with Containers from images and other resources such as Workers. Guides move apps from Helm, Docker Compose, ECS or Terraform"
+    source: https://alien.dev/docs/guide/existing-app
+  kubernetes:
+    value: "No. In a cloud account, Alien uses the cloud's own services (on AWS: Lambda and EC2). Kubernetes is an option"
+    source: https://alien.dev/docs/infrastructure/platforms/aws
+  inCustomerAccount:
+    value: "A management role, workload roles, a network and the stack's resources (on AWS: for example Lambda functions, EC2 machines, load balancers, buckets and databases)"
+    source: https://alien.dev/docs/infrastructure/platforms/aws
+  accessModel:
+    value: "Cloud accounts: Alien calls the cloud APIs through a scoped cross-account role, with no inbound network access. Kubernetes and machines: an outbound-only agent"
+    source: https://alien.dev/docs/infrastructure/platforms/deployment-models
+  approval:
+    value: "The customer's admin runs a one-time setup with CloudFormation, Terraform or the CLI, with the admin's own credentials. The admin starts from a link, a Deploy button or the vendor's own setup screen"
+    source: https://alien.dev/docs/infrastructure/platforms/aws
+  updates:
+    value: "Release channels, promotion and pins. Roll back by promoting an earlier release"
+    source: https://alien.dev/docs/production/rollouts
+  priceModel:
+    value: "Pay as you go, for each deployment, with volume discounts. No platform fee. Custom domains, a private manager and log ingestion cost extra. Annual plans through sales"
+    source: https://alien.dev/pricing
+  priceFrom:
+    value: "$450 a month for each deployment (1 to 5 deployments), lower at volume. Marked as preview rates"
+    unitPrice: 450
+    unit: deployment
+    source: https://alien.dev/pricing
+  freeStart:
+    value: "Local development with no cloud account"
+    source: https://alien.dev/docs/guide/quickstart

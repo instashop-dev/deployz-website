@@ -124,7 +124,7 @@ Before you offer another model, list the release, support and documentation work
 
 ## Where Deployz fits
 
-Deployz covers the vendor-operated BYOC case on AWS. It lets a small B2B software vendor run its web application inside each customer's own AWS account, without building a private-deployment platform. If you are weighing that option, see [BYOC deployments on AWS](/byoc-deployments/).
+Deployz covers the vendor-operated BYOC case on AWS. It lets a small B2B software vendor run its web application inside each customer's own AWS account, without building a private-deployment platform. If you are weighing that option, see [BYOC deployments on AWS](/byoc-deployments/). To compare Deployz with other BYOC tools, or with building the tooling yourself, see [BYOC deployment platforms compared](/compare/).
 
 - **Install:** the customer opens your install link, reviews what will be created and what it costs, and approves one CloudFormation Quick Create stack in their own account. They need no Deployz account; they confirm their email with a one-time code. Deployz never asks for access keys or administrator credentials. The Deployz connector runs in the customer's account and connects out to Deployz.
 - **Operate:** you deploy, roll back, restart, reconfigure, diagnose and remove customer deployments from one dashboard. The customer chooses the AWS Region for an install link or an invitation. You choose it for a test deployment or a deployment you create. The Region can't be changed after the deployment is created. See [AWS Regions](/docs/share/regions).

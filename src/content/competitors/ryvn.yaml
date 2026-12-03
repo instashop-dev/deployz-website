@@ -1,0 +1,24 @@
+# Ryvn. Facts from Ryvn's own pages, checked 2026-12-02. No public price on that date.
+slug: ryvn
+name: Ryvn
+url: https://ryvn.ai
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: A deployment platform for vendors that run their product in customer clouds or on-premises. Each environment is a Kubernetes cluster with the Ryvn agent, and Ryvn manages releases across them.
+bestFor:
+  - Vendors that sell to large or regulated customers on AWS, Google Cloud, Azure or on-premises
+  - Teams that ship Helm charts and Terraform modules and need release channels and customer approvals
+notIdealFor:
+  - Teams that do not want a Kubernetes cluster in each customer environment
+facts:
+  clouds: { value: "AWS, Google Cloud, Azure and on-premises", source: https://ryvn.ai/pricing }
+  runtime: { value: "Helm charts and Terraform modules", source: https://ryvn.ai/pricing }
+  kubernetes: { value: "Yes. Ryvn deploys into a Kubernetes cluster: one that Ryvn provisions, or one that you already run", source: https://ryvn.ai/docs/provision/existing-cluster.md }
+  inCustomerAccount: { value: "A Kubernetes cluster with dedicated networking, and the Ryvn agent", source: https://ryvn.ai/docs/guides/environments.md }
+  accessModel: { value: "Pull-based agent with outbound connections only. Cloud account access is optional, through a role or identity that the customer creates", source: https://ryvn.ai/docs/provision/existing-cluster.md }
+  approval: { value: "Optional: a customer user can approve each deployment before it runs", source: https://ryvn.ai/docs/guides/deployment-approvals.md }
+  updates: { value: "Release channels, a maintenance window for each customer, and rollback", source: https://ryvn.ai/docs/support/faq.md }
+  priceModel: { value: "Starter and Custom plans through sales. No public price", source: https://ryvn.ai/pricing }
+  certifications: { value: "States SOC 2 Type II certification", source: https://ryvn.ai/pricing }

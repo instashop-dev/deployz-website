@@ -1,0 +1,50 @@
+# "Build it yourself": a homemade customer-deployment platform on AWS (tier D).
+# Used by /compare/build-vs-buy-byoc/ and the hub table (a column that links to that page). Each fact
+# links to the AWS (or Terraform) documentation that supports it. Do not add a fact without a source.
+slug: build-it-yourself
+name: Build it yourself
+url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
+tier: D
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: "Your own tooling: cross-account access, a template for each customer, image distribution, health checks, updates, status and off-boarding. You control every part, and you build and maintain every part."
+bestFor:
+  - Teams with one or two customer installs, or with an infrastructure team already in place
+  - Apps or customers that Deployz does not support, for example other clouds, multi-image apps or existing customer VPCs
+notIdealFor:
+  - Small teams that want the first customer install without a platform project first
+facts:
+  clouds:
+    value: "Any cloud you build for. Each cloud needs its own templates or Terraform provider, access model and tests"
+    source: https://developer.hashicorp.com/terraform/language/providers
+  runtime:
+    value: "Your choice, for example Amazon ECS, Amazon EKS, AWS Fargate or Amazon EC2"
+    source: https://docs.aws.amazon.com/decision-guides/latest/containers-on-aws-how-to-choose/choosing-aws-container-service.html
+  kubernetes:
+    value: "Only if you choose Kubernetes, for example Amazon EKS in each customer account"
+    source: https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html
+  inCustomerAccount:
+    value: "The resources your template creates, plus the IAM role or agent that your tooling uses"
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html
+  accessModel:
+    value: "You design it. A common pattern is an IAM role in the customer account that your account assumes, with an external ID"
+    source: https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html
+  approval:
+    value: "You build it. A CloudFormation quick-create link opens the customer's console with your template and parameters filled in"
+    source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-create-stacks-quick-create-links.html
+  updates:
+    value: "You build them. On Amazon ECS, the deployment circuit breaker can roll back a failed service deployment"
+    source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+  priceModel:
+    value: "No license fee. Your team's time to build and maintain the tooling. CloudFormation has no extra charge for AWS::* resource types"
+    source: https://aws.amazon.com/cloudformation/pricing/
+  priceFrom:
+    value: "No license fee. The cost is engineering time, which this page does not estimate"
+    source: https://aws.amazon.com/cloudformation/pricing/
+  freeStart:
+    value: "No product to try. The AWS Free Tier gives new accounts free usage of some services"
+    source: https://aws.amazon.com/free/
+  certifications:
+    value: "Your own. Under the AWS shared responsibility model, AWS secures the cloud and you secure what you build in it"
+    source: https://aws.amazon.com/compliance/shared-responsibility-model/

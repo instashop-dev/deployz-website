@@ -1,0 +1,24 @@
+---
+// The closing call to action of a compare page (plan, section 5.1, item 13): the standard signup
+// button, and "Check if your app is ready" for readers who are not sure that Deployz fits.
+// Each link has its own data-cta value: compare-<slug>-signup and compare-<slug>-readiness.
+import { ArrowRight } from 'lucide-react';
+import { DOCS_REQUIREMENTS_URL } from '@/lib/site';
+import CtaSection from '../CtaSection.astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  text: string;
+}
+
+const { slug, title, text } = Astro.props;
+---
+
+<CtaSection title={title} cta={`compare-${slug}-signup`}>
+  {text}
+  <a slot="secondary" href={DOCS_REQUIREMENTS_URL} class="link-arrow" data-cta={`compare-${slug}-readiness`}>
+    Check if your app is ready
+    <ArrowRight aria-hidden="true" className="size-4" />
+  </a>
+</CtaSection>

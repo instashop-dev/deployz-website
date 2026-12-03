@@ -1,0 +1,77 @@
+# "Replicated alternatives" (docs/COMPETITOR_PAGES_PLAN.md, sections 4 and 5.2). The first competitor is
+# the product to replace. The other competitor files are owned by their own pages and the hub.
+# Claims report: docs/compare-claims/replicated-alternatives.md.
+slug: replicated-alternatives
+format: alternatives
+draft: false
+title: "Replicated alternatives: options for apps that do not need Kubernetes"
+seoTitle: "Replicated Alternatives for AWS Apps"
+description: "Replicated alternatives compared: Deployz, Distr, Nuon, Alien, Omnistrate and building it yourself. Who each one fits, with sourced facts."
+shortAnswer: "Stay with Replicated if you ship a Helm chart to enterprise customers who install it themselves, also in air-gapped networks. If your app is one container and your customers use AWS, Deployz deploys it into each customer's AWS account on Amazon ECS, without Kubernetes. Distr, Nuon, Alien and Omnistrate fit teams that need more clouds or other app formats."
+competitors:
+  - replicated
+  - distr
+  - nuon
+  - alien
+  - omnistrate
+sections:
+  - heading: "What to look for in a Replicated alternative"
+    paragraphs:
+      - "Kubernetes: does each customer need a cluster to run your app? If your app is one container, a cluster adds work for you and for the customer."
+      - "Installs and updates: does the customer's team run each install and upgrade, or does the vendor start them after the customer approves access once?"
+      - "Where the app runs: which clouds, on-premises networks or air-gapped networks must you support now? Choose for the customers you have."
+      - "Price model: compare the monthly base price and the unit, for example each license, each deployment or each customer environment. Cloud charges are separate for every option."
+      - "Licensing and testing: do you need license entitlements and tests on many Kubernetes distributions? Few alternatives have these features."
+  - heading: "Why do teams look for a Replicated alternative?"
+    paragraphs:
+      - "Replicated is built for Kubernetes. The customer installs your Helm chart into an existing cluster, or into Embedded Cluster, a Kubernetes distribution that Replicated installs on a VM or server. If your app is one container, you must still package it for Kubernetes and support it on the customer's cluster."
+      - "The customer's team runs the install and applies each update. This is correct for on-premises and air-gapped customers. Some vendors want to start updates themselves in each customer's cloud account."
+      - "The price has a monthly base fee and a fee for each customer license. For a vendor with a few customers, compare the total with the other options in the price table below."
+    chooseDeployz: "your app is one container, your customers use AWS, and you want to start each update yourself."
+    chooseOther: "your customers install a Helm chart themselves, on premises or in air-gapped networks."
+  - heading: "Deployz: one container in the customer's AWS account, without Kubernetes"
+    paragraphs:
+      - "Deployz reads your GitHub repository, builds a versioned release and deploys it into each customer's own AWS account. The app runs on Amazon ECS on Fargate, in a new VPC. Neither you nor the customer operates a cluster."
+      - "The customer opens an install link that shows the AWS resources, an AWS cost estimate and each IAM action. Then the customer launches a connector as a CloudFormation stack in their AWS console. After that, you start each update and can roll back."
+      - "Deployz has limits. It supports AWS only, one Linux x86-64 container image, and PostgreSQL or MySQL. It does not support on-premises, air-gapped or Kubernetes installs. Deployz is not SOC 2 or ISO 27001 certified. A SOC 2 Type II examination is planned."
+  - heading: "Distr: open-source distribution for Helm and Docker Compose apps"
+    paragraphs:
+      - "Distr is an open-source platform to distribute software to self-managed customers. It supports Helm charts and Docker Compose apps, so a Kubernetes cluster is not required for every customer. It also has licensing and an artifact registry."
+      - "Look at Distr if you want a product of the same type as Replicated with a different price model or an open-source core. The facts and prices are in the tables on this page."
+  - heading: "Nuon: Terraform and Helm in the customer's cloud account"
+    paragraphs:
+      - "Nuon deploys your app into your customers' AWS, Google Cloud or Azure accounts. You describe the app with Terraform, Helm charts or Kubernetes manifests. A runner in the customer account calls out to Nuon."
+      - "Look at Nuon if your app already has Terraform or Helm code and your customers use more than one cloud."
+  - heading: "Alien and Omnistrate: managed deployments on more clouds"
+    paragraphs:
+      - "Alien (alien.dev) deploys container images, Helm charts and other formats into customer cloud accounts on AWS, Google Cloud or Azure. Omnistrate is a control plane for vendors that deliver their product into many clouds and on-premises environments."
+      - "Look at these two if you must support customers on several clouds. Each has a public price. The price comparison below shows the units."
+  - heading: "Build it yourself"
+    paragraphs:
+      - "You can write CloudFormation or Terraform templates, ask each customer for a cross-account IAM role and run updates with your own scripts. There is no license fee."
+      - "You then own the customer approval page, updates, rollbacks, status and the security questions for each customer. For one or two customers, this can be the correct choice."
+whenOtherBetter:
+  - "Your app is a Helm chart or has many services on Kubernetes."
+  - "Your customers need on-premises or air-gapped installs."
+  - "Your customers' teams want to run each install and upgrade themselves."
+  - "You need license entitlements and tests on many Kubernetes distributions, for example with the Replicated Compatibility Matrix."
+  - "Your customers' security teams ask for a vendor SOC 2 Type 2 report."
+whenDeployzBetter:
+  - "Your app is one Linux x86-64 container image."
+  - "Your customers use AWS and do not want to run Kubernetes."
+  - "You want to start each update and roll back from your own dashboard or API."
+  - "You want each customer to see every IAM action before they launch the connector in their AWS console."
+  - "You want a public price for each customer environment."
+moving:
+  - "Deployz needs one Dockerfile that builds a Linux x86-64 image, a web or API service with a health check, and only supported AWS resources: PostgreSQL or MySQL, a Redis-compatible cache and S3 storage."
+  - "If your app is a Helm chart with one main container, use that container's Dockerfile. Deployz does not use the Helm chart. You enter the settings from your chart values when you configure the release."
+  - "Deployz has no import tool for Replicated licenses or releases. Connect your GitHub repository and read the readiness report first: it shows what blocks a deployment."
+faq:
+  - question: "Is there a Replicated alternative that does not need Kubernetes?"
+    answer: "Yes. Deployz runs your app on Amazon ECS on Fargate in each customer's AWS account, with no cluster. Distr also supports Docker Compose apps. Replicated installs always use Kubernetes: an existing cluster or Embedded Cluster."
+  - question: "Can Deployz install in air-gapped or on-premises networks?"
+    answer: "No. Deployz supports AWS accounts only. If your customers need air-gapped or on-premises installs, stay with Replicated or look at another tool that supports them."
+  - question: "Who runs the install with Deployz?"
+    answer: "The customer launches the Deployz connector as a CloudFormation stack in their AWS console. Deployz then creates the AWS resources and deploys your release. The customer does not need a Deployz account or a Kubernetes cluster."
+  - question: "How do the prices compare?"
+    answer: "Replicated has a monthly base price plus a fee for each license. Deployz has a monthly base price plus a fee for each billable customer environment. The price table on this page shows both. Cloud or server charges are separate for every option. With Deployz, AWS bills the customer directly."

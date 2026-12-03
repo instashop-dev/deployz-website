@@ -1,0 +1,37 @@
+# FIXTURE. A "vs" page for the fictional Example Platform (src/content/competitors/example-platform.yaml).
+# It shows every part of the page layout in the dev server. Keep `draft: true`.
+slug: deployz-vs-example-platform
+format: vs
+draft: true
+title: "Deployz vs Example Platform: one container on AWS vs a fixture"
+seoTitle: "Deployz vs Example Platform (fixture)"
+description: "Fixture page. It shows the layout of a Deployz vs competitor page. Example Platform is not a real product."
+shortAnswer: "This is a fixture. Example Platform is a fictional product. Use this file to see the layout of a vs page in the dev server."
+competitors:
+  - example-platform
+sections:
+  - heading: "Do I need Kubernetes in each customer account?"
+    paragraphs:
+      - "Fixture paragraph. A real page explains the difference here in plain words."
+      - "Fixture paragraph. A second paragraph gives an example."
+    chooseDeployz: "your app is one container and your customers use AWS."
+    chooseOther: "fixture condition for the other product."
+  - heading: "How does the customer approve the install?"
+    paragraphs:
+      - "Fixture paragraph about the approval step."
+    chooseDeployz: "your customer wants to approve each IAM action in the AWS console."
+    chooseOther: "fixture condition for the other product."
+whenOtherBetter:
+  - "Fixture: your customers use Azure or Google Cloud."
+  - "Fixture: your app has many container images."
+whenDeployzBetter:
+  - "Fixture: your app is one container and your customers use AWS."
+moving:
+  - "Fixture paragraph. A real page says what the vendor needs: a Dockerfile, a health check and supported resources."
+faq:
+  - question: "Is Example Platform a real product?"
+    answer: "No. It is a fixture for the page layout."
+  - question: "Can I publish this page?"
+    answer: "No. Keep it as a draft. Copy it to start a real page."
+  - question: "Where do the competitor facts come from?"
+    answer: "From src/content/competitors. Each fact has a source link."

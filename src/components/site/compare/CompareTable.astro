@@ -1,0 +1,85 @@
+---
+/*
+ * At-a-glance table: Deployz first, then the competitors in the given order. A real <table> with a
+ * caption and scoped headers. On small screens it scrolls inside its own container (data-scroll-container),
+ * never the page.
+ *
+ * Each competitor fact cell has `data-competitor-fact` and a source link. The site tests skip the text
+ * of these cells in the Deployz claim checks, and check that each has a source link
+ * (docs/COMPETITOR_PAGES_PLAN.md, section 8.2). A fact without a source shows as "Not confirmed".
+ */
+import { shownFact, type Competitor } from '@/lib/compare';
+import { DEPLOYZ_BEST_FOR, DEPLOYZ_FACTS, FACT_KEYS, FACT_LABELS } from '@/lib/compare-facts';
+
+interface Props {
+  competitors: Competitor[];
+  caption: string;
+  id?: string;
+  /** Competitor ID → URL of its own compare page. The column heading then links to that page. */
+  links?: Record<string, string>;
+}
+
+const { competitors, caption, id = 'at-a-glance', links = {} } = Astro.props;
+const captionId = `${id}-caption`;
+const minWidth = 200 + 240 * (competitors.length + 1);
+---
+
+<div
+  class="compare-scroll overflow-x-auto rounded-xl border border-border"
+  role="region"
+  aria-labelledby={captionId}
+  tabindex="0"
+  data-scroll-container
+>
+  <table class="w-full border-collapse text-left text-[15px] leading-[1.55]" style={`min-width: ${minWidth}px`}>
+    <caption id={captionId} class="caption-top px-4 py-3 text-left text-[14px] text-subtle">{caption}</caption>
+    <thead>
+      <tr class="border-y border-border bg-surface-subtle">
+        <th scope="col" class="w-[200px] px-4 py-3 font-semibold text-foreground">Topic</th>
+        <th scope="col" class="px-4 py-3 font-semibold text-foreground">Deployz</th>
+        {competitors.map((competitor) => (
+          <th scope="col" class="px-4 py-3 font-semibold text-foreground">
+            {links[competitor.id] ? (
+              <a href={links[competitor.id]} class="inline-flex min-h-11 items-center text-brand underline underline-offset-3 hover:text-brand-hover">{competitor.data.name}</a>
+            ) : (
+              competitor.data.name
+            )}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-border align-top">
+        <th scope="row" class="px-4 py-3 font-medium text-foreground">Best for</th>
+        <td class="px-4 py-3 text-muted-foreground">{DEPLOYZ_BEST_FOR}</td>
+        {competitors.map((competitor) => (
+          <td class="px-4 py-3 text-muted-foreground">{competitor.data.bestFor.join('. ') || 'Not stated'}</td>
+        ))}
+      </tr>
+      {FACT_KEYS.map((key) => (
+        <tr class="border-b border-border align-top last:border-b-0">
+          <th scope="row" class="px-4 py-3 font-medium text-foreground">{FACT_LABELS[key]}</th>
+          <td class="px-4 py-3 text-muted-foreground">{DEPLOYZ_FACTS[key].value}</td>
+          {competitors.map((competitor) => {
+            const fact = shownFact(competitor, key);
+            return fact ? (
+              <td class="px-4 py-3 text-muted-foreground" data-competitor-fact>
+                {fact.value}{' '}
+                <a
+                  href={fact.source}
+                  class="inline-flex min-h-11 items-center text-brand underline underline-offset-3 hover:text-brand-hover"
+                  aria-label={`Source for ${competitor.data.name}: ${FACT_LABELS[key].toLowerCase()}`}
+                  rel="noopener"
+                >
+                  Source
+                </a>
+              </td>
+            ) : (
+              <td class="px-4 py-3 text-subtle">Not confirmed</td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

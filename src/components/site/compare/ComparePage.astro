@@ -1,0 +1,151 @@
+---
+/*
+ * Body of a "vs", "alternatives" or "build-vs-buy" page (docs/COMPETITOR_PAGES_PLAN.md, sections 5.1
+ * and 5.2). The copy comes from src/content/compare/<slug>.yaml, the competitor facts from
+ * src/content/competitors/*.yaml, and the Deployz facts from src/lib/compare-facts.ts.
+ */
+import { ArrowRight } from 'lucide-react';
+import { pageLastChecked, type CompareEntry } from '@/lib/compare';
+import { DOCS_REQUIREMENTS_URL } from '@/lib/site';
+import FaqList from '../FaqList.astro';
+import PageHeader from '../PageHeader.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import CompareCta from './CompareCta.astro';
+import CompareTable from './CompareTable.astro';
+import DraftNotice from './DraftNotice.astro';
+import LastChecked from './LastChecked.astro';
+import PriceComparison from './PriceComparison.astro';
+import SectionLinks from './SectionLinks.astro';
+
+interface Props {
+  entry: CompareEntry;
+  isDraft: boolean;
+}
+
+const { entry, isDraft } = Astro.props;
+const { page, competitors } = entry;
+const data = page.data;
+
+// The other option: the competitor of a "vs" page, the product to replace on an "alternatives" page,
+// or building it yourself.
+const other = data.format === 'build-vs-buy' ? 'building it yourself' : competitors[0]?.data.name ?? 'the other option';
+const otherTitle = data.format === 'build-vs-buy' ? 'Building it yourself' : other;
+const betterTitle = data.format === 'alternatives' ? `When to stay with ${other}` : `When ${data.format === 'build-vs-buy' ? 'building it yourself' : other} is the better choice`;
+const listClass = 'mt-4 grid list-disc gap-2 pl-[22px] text-muted-foreground marker:text-subtle';
+---
+
+<PageHeader eyebrow="Compare" title={data.title}>
+  <p data-short-answer>{data.shortAnswer}</p>
+</PageHeader>
+
+<div class="container-site">
+  <DraftNotice show={isDraft} />
+  <LastChecked date={pageLastChecked(entry)} subject={competitors.length > 0 ? 'Competitor facts' : 'Facts'} />
+</div>
+
+{data.criteria.length > 0 && (
+  <Section labelledby="criteria-title" class="!pt-10 sm:!pt-12">
+    <SectionHeading id="criteria-title" title="What to look for" />
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {data.criteria.map((criterion) => (
+        <div class="border-t border-border pt-5">
+          <h3 class="text-h3">{criterion.name}</h3>
+          <p class="mt-2 text-muted-foreground">{criterion.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
+
+{competitors.length > 0 && (
+  <Section labelledby="at-a-glance-title" class={data.criteria.length > 0 ? undefined : '!pt-10 sm:!pt-12'}>
+    <SectionHeading id="at-a-glance-title" title="At a glance" />
+    <div class="mt-8">
+      <CompareTable
+        competitors={competitors}
+        caption={`Deployz and ${competitors.map((competitor) => competitor.data.name).join(', ')} compared. Each competitor fact links to its source.`}
+      />
+    </div>
+  </Section>
+)}
+
+{data.sections.map((section, index) => (
+  <Section labelledby={`difference-${index}`}>
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <h2 id={`difference-${index}`} class="text-h2">{section.heading}</h2>
+      <div class="max-w-[720px]">
+        {section.paragraphs.map((paragraph) => <p class="mt-4 text-[17px] leading-[1.7] text-muted-foreground first:mt-0">{paragraph}</p>)}
+        <SectionLinks links={section.links} />
+        {(section.chooseDeployz || section.chooseOther) && (
+          <dl class="mt-8 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
+            {section.chooseDeployz && (
+              <div>
+                <dt class="font-semibold text-foreground">Choose Deployz if</dt>
+                <dd class="mt-1 text-muted-foreground">{section.chooseDeployz}</dd>
+              </div>
+            )}
+            {section.chooseOther && (
+              <div>
+                <dt class="font-semibold text-foreground">Choose {other} if</dt>
+                <dd class="mt-1 text-muted-foreground">{section.chooseOther}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+      </div>
+    </div>
+  </Section>
+))}
+
+{(data.whenOtherBetter.length > 0 || data.whenDeployzBetter.length > 0) && (
+  <Section labelledby="better-choice-title">
+    <SectionHeading id="better-choice-title" title="Which one fits your team?" />
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-2">
+      {data.whenOtherBetter.length > 0 && (
+        <div class="border-t border-border pt-6">
+          <h3 class="text-h3">{betterTitle}</h3>
+          <ul class={listClass}>{data.whenOtherBetter.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      )}
+      {data.whenDeployzBetter.length > 0 && (
+        <div class="border-t border-brand-border pt-6">
+          <h3 class="text-h3">When Deployz is the better choice</h3>
+          <ul class={listClass}>{data.whenDeployzBetter.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </Section>
+)}
+
+{competitors.length > 0 && (
+  <Section labelledby="price-title">
+    <PriceComparison competitors={competitors} />
+  </Section>
+)}
+
+{data.moving.length > 0 && (
+  <Section labelledby="moving-title">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <h2 id="moving-title" class="text-h2">{data.format === 'build-vs-buy' ? 'Moving from your own tooling to Deployz' : `Moving from ${otherTitle} to Deployz`}</h2>
+      <div class="max-w-[720px]">
+        {data.moving.map((paragraph) => <p class="mt-4 text-[17px] leading-[1.7] text-muted-foreground first:mt-0">{paragraph}</p>)}
+        <a href={DOCS_REQUIREMENTS_URL} class="link-arrow mt-4">
+          Read the technical requirements
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </a>
+      </div>
+    </div>
+  </Section>
+)}
+
+{data.faq.length > 0 && (
+  <Section labelledby="faq-title">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <h2 id="faq-title" class="text-h2">Questions</h2>
+      <FaqList items={data.faq} class="max-w-[760px]" />
+    </div>
+  </Section>
+)}
+
+<CompareCta slug={data.format === 'hub' ? 'hub' : page.id} title={data.ctaTitle} text={data.ctaText} />

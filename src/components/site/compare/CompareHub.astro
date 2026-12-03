@@ -1,0 +1,138 @@
+---
+/*
+ * Body of the hub, /compare/ (docs/COMPETITOR_PAGES_PLAN.md, section 5.2): short answer, "What to look
+ * for" criteria, the table of all options (Deployz first, then alphabetical), a short section for each
+ * product, the generic `sections` (for example "Best choice by situation"), "Not the same category" for
+ * Tier C products, FAQ and the closing call to action. Each competitor fact links to its source in the table.
+ */
+import { ArrowRight } from 'lucide-react';
+import { hubCompetitors, pageLastChecked, type CompareEntry } from '@/lib/compare';
+import FaqList from '../FaqList.astro';
+import PageHeader from '../PageHeader.astro';
+import Section from '../Section.astro';
+import SectionHeading from '../SectionHeading.astro';
+import CompareCta from './CompareCta.astro';
+import CompareTable from './CompareTable.astro';
+import DraftNotice from './DraftNotice.astro';
+import LastChecked from './LastChecked.astro';
+import SectionLinks from './SectionLinks.astro';
+
+interface Props {
+  entry: CompareEntry;
+  isDraft: boolean;
+  /** Competitor ID → URL of its own compare page, when that page is visible. */
+  pageLinks: Record<string, string>;
+}
+
+const { entry, isDraft, pageLinks } = Astro.props;
+const { page, competitors } = entry;
+const data = page.data;
+const { listed, adjacent } = hubCompetitors(competitors);
+const listClass = 'mt-2 grid list-disc gap-1 pl-[22px] text-[15px] text-muted-foreground marker:text-subtle';
+---
+
+<PageHeader eyebrow="Compare" title={data.title}>
+  <p data-short-answer>{data.shortAnswer}</p>
+</PageHeader>
+
+<div class="container-site">
+  <DraftNotice show={isDraft} />
+  <LastChecked date={pageLastChecked(entry)} />
+</div>
+
+{data.criteria.length > 0 && (
+  <Section labelledby="criteria-title" class="!pt-10 sm:!pt-12">
+    <SectionHeading id="criteria-title" title="What to look for" />
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {data.criteria.map((criterion) => (
+        <div class="border-t border-border pt-5">
+          <h3 class="text-h3">{criterion.name}</h3>
+          <p class="mt-2 text-muted-foreground">{criterion.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
+
+<Section labelledby="options-title">
+  <SectionHeading id="options-title" title="The options at a glance" />
+  <div class="mt-8">
+    <CompareTable
+      id="options"
+      competitors={listed}
+      links={pageLinks}
+      caption={listed.length > 0 ? 'Deployz first, then the other options in alphabetical order. Each competitor fact links to its source.' : 'Deployz facts. Other options show here when their facts are checked.'}
+    />
+  </div>
+</Section>
+
+{listed.length > 0 && (
+  <Section labelledby="products-title">
+    <SectionHeading id="products-title" title="The products" />
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-2">
+      {listed.map((competitor) => (
+        <div class="border-t border-border pt-6">
+          <h3 class="text-h3">{competitor.data.name}</h3>
+          <p class="mt-2 text-muted-foreground">{competitor.data.summary}</p>
+          {competitor.data.bestFor.length > 0 && (
+            <>
+              <p class="mt-4 font-medium text-foreground">Best for</p>
+              <ul class={listClass}>{competitor.data.bestFor.map((item) => <li>{item}</li>)}</ul>
+            </>
+          )}
+          {competitor.data.notIdealFor.length > 0 && (
+            <>
+              <p class="mt-4 font-medium text-foreground">Not ideal for</p>
+              <ul class={listClass}>{competitor.data.notIdealFor.map((item) => <li>{item}</li>)}</ul>
+            </>
+          )}
+          {pageLinks[competitor.id] && (
+            <a href={pageLinks[competitor.id]} class="link-arrow mt-2">
+              {competitor.data.tier === 'D' ? 'Compare Deployz with building it yourself' : `Compare Deployz and ${competitor.data.name}`}
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </Section>
+)}
+
+{data.sections.map((section, index) => (
+  <Section labelledby={`hub-section-${index}`}>
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <h2 id={`hub-section-${index}`} class="text-h2">{section.heading}</h2>
+      <div class="max-w-[720px]">
+        {section.paragraphs.map((paragraph) => <p class="mt-4 text-[17px] leading-[1.7] text-muted-foreground first:mt-0">{paragraph}</p>)}
+        <SectionLinks links={section.links} />
+      </div>
+    </div>
+  </Section>
+))}
+
+{adjacent.length > 0 && (
+  <Section labelledby="adjacent-title">
+    <SectionHeading id="adjacent-title" title="Not the same category">
+      These platforms deploy to your own cloud account, not to your customers' accounts.
+    </SectionHeading>
+    <ul class="mt-8 border-b border-border">
+      {adjacent.map((competitor) => (
+        <li class="border-t border-border py-4">
+          <p class="font-medium text-foreground">{competitor.data.name}</p>
+          <p class="text-[15px] text-muted-foreground">{competitor.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+{data.faq.length > 0 && (
+  <Section labelledby="faq-title">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+      <h2 id="faq-title" class="text-h2">Questions</h2>
+      <FaqList items={data.faq} class="max-w-[760px]" />
+    </div>
+  </Section>
+)}
+
+<CompareCta slug="hub" title={data.ctaTitle} text={data.ctaText} />

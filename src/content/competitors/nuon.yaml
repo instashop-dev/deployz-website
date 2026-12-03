@@ -1,0 +1,51 @@
+# Nuon (nuon.co). Facts only from Nuon's own site, docs and GitHub organisation, checked on lastChecked.
+# Plan: docs/COMPETITOR_PAGES_PLAN.md, sections 3.3 and 6. Claims report: docs/compare-claims/deployz-vs-nuon.md.
+slug: nuon
+name: Nuon
+url: https://nuon.co
+tier: A
+draft: false
+lastChecked: 2026-12-02
+checkedBy: Team Deployz
+summary: A BYOC platform that installs a vendor's app into customer accounts on AWS, Azure and Google Cloud. The vendor describes the app as Terraform, Pulumi, Helm, Kubernetes manifest or container image components.
+bestFor:
+  - Teams whose customers use AWS, Azure or Google Cloud
+  - Teams that already ship Terraform, Helm charts or Kubernetes manifests
+  - Teams that want an open-source control plane they can host themselves
+notIdealFor:
+  - Teams that do not want to write or maintain infrastructure code for each app
+facts:
+  clouds:
+    value: "AWS, Azure and Google Cloud"
+    source: https://docs.nuon.co/guides/deployment-options.md
+  runtime:
+    value: "Components of five types: Terraform, Pulumi, Helm charts, Kubernetes manifests and container images"
+    source: https://docs.nuon.co/concepts/components.md
+  kubernetes:
+    value: "Not always. Some managed sandboxes create EKS, AKS or GKE. The minimal sandboxes, for example AWS Min, create no Kubernetes cluster"
+    source: https://docs.nuon.co/concepts/sandboxes.md
+  inCustomerAccount:
+    value: "An install stack that creates the network (new or existing VPC), the runner and the permissions it needs. Then the sandbox (often a Kubernetes cluster) and the app components"
+    source: https://docs.nuon.co/concepts/stacks.md
+  accessModel:
+    value: "Outbound-only runner that polls the control plane. It uses provision, maintenance and deprovision roles in the customer account. Break-glass access is off by default"
+    source: https://docs.nuon.co/security.md
+  approval:
+    value: "The customer applies the install stack with their own credentials: CloudFormation or Terraform on AWS, Bicep or Terraform on Azure, Terraform on Google Cloud"
+    source: https://docs.nuon.co/concepts/stacks.md
+  updates:
+    value: "A push to an app branch rolls out to install groups, each with a plan and an approval step"
+    source: https://docs.nuon.co/concepts/app-branches.md
+  priceModel:
+    value: "Platform fee plus a license for each production customer install, with volume discounts"
+    source: https://nuon.co/pricing.md
+  priceFrom:
+    value: "Not public. Enterprise plan: contact sales"
+    unit: contract
+    source: https://nuon.co/pricing
+  freeStart:
+    value: "Free trial on Nuon Cloud without a credit card. Nuon is open source under AGPL-3.0"
+    source: https://nuon.co/pricing.md
+  certifications:
+    value: "Nuon says its SOC 2 Type I and Type II audit is underway"
+    source: https://nuon.co/pricing.md

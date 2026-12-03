@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { parse as parseYaml } from 'yaml';
 
 const baselineOnly = process.env.SITE_CONTRACT_MODE === 'baseline';
 
@@ -41,7 +42,26 @@ const articleRoutes = blogPosts
   .filter((post) => post.published)
   .map((post) => ({ path: `/blog/${post.slug}/`, label: `blog-${post.slug}` }) as const);
 
-const routes = [...coreRoutes, ...articleRoutes];
+// Compare pages from src/content/compare and src/content/competitors. This mirrors isComparePublished() in
+// src/lib/compare.ts: a page is public when it is not a draft and none of its competitors is a draft. The
+// hub ignores draft competitors (it hides them).
+const readYamlDir = (dir: string) =>
+  readdirSync(dir)
+    .filter((file) => file.endsWith('.yaml'))
+    .map((file) => parseYaml(readFileSync(join(dir, file), 'utf8')) as Record<string, any>);
+const competitorDrafts = new Map(readYamlDir('src/content/competitors').map((data) => [data.slug, data.draft !== false]));
+const comparePages = readYamlDir('src/content/compare').map((data) => ({
+  slug: data.slug as string,
+  path: data.format === 'hub' ? '/compare/' : `/compare/${data.slug}/`,
+  published:
+    data.draft === false &&
+    (data.format === 'hub' || ((data.competitors ?? []) as string[]).every((slug) => competitorDrafts.get(slug) === false)),
+}));
+const compareRoutes = comparePages
+  .filter((page) => page.published)
+  .map((page) => ({ path: page.path, label: `compare-${page.slug}` }) as const);
+
+const routes = [...coreRoutes, ...articleRoutes, ...compareRoutes];
 type Route = (typeof routes)[number];
 type EvidenceRoute = Route | { readonly path: '/does-not-exist'; readonly label: 'unknown' };
 
@@ -60,6 +80,21 @@ const pageTitles = [
   { path: '/security', title: 'Deployz Security & Architecture — Customer AWS' },
   { path: '/blog', title: 'The Deployz Blog — Guides for Customer-Hosted Software' },
 ] as const;
+
+/*
+ * The page text without competitor facts. Elements marked `data-competitor-fact` hold sourced facts
+ * about other products, which can use words that a Deployz claim must not use (for example "SOC 2
+ * compliant" or "beta"). docs/COMPETITOR_PAGES_PLAN.md, section 8.2. Every other text, including every
+ * Deployz claim, keeps the full check.
+ */
+async function textWithoutCompetitorFacts(page: Page): Promise<string> {
+  return page.locator('body').evaluate((body) => {
+    body.querySelectorAll<HTMLElement>('[data-competitor-fact]').forEach((element) => {
+      element.style.display = 'none';
+    });
+    return (body as HTMLElement).innerText;
+  });
+}
 
 async function recordRouteEvidence(
   page: Page,
@@ -193,7 +228,7 @@ test.describe('public design-system contract', () => {
   test('has no editorial markers or unverified claims', async ({ page }) => {
     for (const route of routes) {
       await page.goto(route.path);
-      const text = await page.locator('body').innerText();
+      const text = await textWithoutCompetitorFacts(page);
 
       expect(text, route.path).not.toMatch(/\[(VERIFY|CONDITIONAL)\]|one-click|zero access|least privilege|works with any app|unlimited free/i);
       // Never claim a completed Deployz SOC 2 audit.
@@ -320,7 +355,63 @@ test.describe('public design-system contract', () => {
       await page.goto(route.path);
 
       await expect(page.locator('a[href="#"], a[href=""], a:not([href])')).toHaveCount(0);
-      await expect(page.locator('body')).not.toContainText(/(MVP|beta|early access|experimental|work in progress)/i);
+      expect(await textWithoutCompetitorFacts(page), route.path).not.toMatch(/\b(MVP|beta|early access|experimental|work in progress)\b/i);
+    }
+  });
+
+  test('gives each competitor fact a source link', async ({ page }) => {
+    for (const route of routes) {
+      await page.goto(route.path);
+      const facts = await page.locator('[data-competitor-fact]').evaluateAll((elements) =>
+        elements.map((element) => ({
+          text: element.textContent?.trim().slice(0, 60),
+          sources: [...element.querySelectorAll('a[href]')]
+            .map((link) => (link as HTMLAnchorElement).href)
+            .filter((href) => href.startsWith('https://')),
+        })),
+      );
+      for (const fact of facts) {
+        expect(fact.sources.length, `${route.path}: "${fact.text}"`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('gives each compare page its tracked calls to action and accessible tables', async ({ page }) => {
+    for (const route of compareRoutes) {
+      await page.goto(route.path);
+      const slug = route.path === '/compare/' ? 'hub' : route.path.split('/')[2];
+
+      await expect(page.locator(`a[data-cta="compare-${slug}-signup"]`), route.path).toHaveAttribute('href', SIGNUP_URL);
+      await expect(page.locator(`a[data-cta="compare-${slug}-readiness"]`), route.path).toHaveAttribute('href', '/docs/prepare/requirements');
+      await expect(page.locator('[data-draft-notice]'), route.path).toHaveCount(0);
+      for (const table of await page.locator('main table').all()) {
+        await expect(table.locator('caption'), route.path).toHaveCount(1);
+        expect(await table.locator('th:not([scope])').count(), `${route.path} th without scope`).toBe(0);
+      }
+    }
+  });
+
+  test('keeps draft compare pages out of the build, the sitemap, and the llms files', async () => {
+    const [sitemap, llms, llmsFullText] = await Promise.all(
+      ['dist/sitemap-0.xml', 'dist/llms.txt', 'dist/llms-full.txt'].map((file) => readFile(file, 'utf8')),
+    );
+    expect(comparePages.length).toBeGreaterThan(0);
+    // Match complete lines: "- URL: https://deployz.dev/compare/" is also the start of every other compare URL.
+    const llmsFull = new Set(llmsFullText.split(/\r?\n/).map((line) => line.trimEnd()));
+
+    for (const comparePage of comparePages) {
+      const file = comparePage.path === '/compare/' ? 'dist/compare/index.html' : `dist${comparePage.path}index.html`;
+      const built = await access(file).then(() => true, () => false);
+      const url = `https://deployz.dev${comparePage.path}`;
+      expect(built, comparePage.path).toBe(comparePage.published);
+      expect(sitemap.includes(`<loc>${url}</loc>`), comparePage.path).toBe(comparePage.published);
+      expect(llms.includes(`(${url})`), comparePage.path).toBe(comparePage.published);
+      expect(llmsFull.has(`- URL: ${url}`), comparePage.path).toBe(comparePage.published);
+    }
+    if (compareRoutes.length === 0) {
+      expect(await access('dist/compare').then(() => true, () => false)).toBe(false);
+      expect(sitemap).not.toContain('https://deployz.dev/compare/');
+      expect(llms).not.toContain('## Comparisons');
     }
   });
 
@@ -400,10 +491,11 @@ test.describe('public design-system contract', () => {
     expect(fontFamily).toMatch(/inter/i);
   });
 
-  test('has no serious or critical axe violations', async ({ page }) => {
-    // One axe scan per route (about 1s each); parallel projects need more than the default 30s.
-    test.setTimeout(90_000);
-    for (const route of routes) {
+  // One test for each route, so that the time limit does not grow with the number of pages.
+  for (const route of routes) {
+    test(`has no serious or critical axe violations on ${route.path}`, async ({ page }) => {
+      // One axe scan (a few seconds on a busy machine); parallel projects can need more than the default 30s.
+      test.setTimeout(60_000);
       await page.goto(route.path);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -413,8 +505,8 @@ test.describe('public design-system contract', () => {
       );
 
       expect(blockingViolations, route.path).toEqual([]);
-    }
-  });
+    });
+  }
 
   test('does not overflow required responsive and zoom-equivalent widths', async ({ page }) => {
     const viewport = page.viewportSize();
@@ -426,6 +518,10 @@ test.describe('public design-system contract', () => {
         await page.goto(route.path);
         const overflow = await page.locator('body *').evaluateAll((elements) =>
           elements.flatMap((element) => {
+            // Tables scroll inside their own container (DESIGN.md, section 9). The container itself is still checked.
+            if (element.parentElement?.closest('[data-scroll-container]')) {
+              return [];
+            }
             const bounds = element.getBoundingClientRect();
             if (bounds.left >= -1 && bounds.right <= window.innerWidth + 1) {
               return [];
@@ -521,6 +617,7 @@ test.describe('public design-system contract', () => {
       'dist/blog/index.html',
       'dist/404.html',
       ...articleRoutes.map((route) => `dist${route.path}index.html`),
+      ...compareRoutes.map((route) => `dist${route.path}index.html`),
     ];
     const output = await Promise.all(files.map(async (file) => readFile(file, 'utf8')));
 
@@ -592,7 +689,24 @@ test.describe('SEO contract', () => {
       } else {
         expect(types, path).toContain('BreadcrumbList');
       }
-      expect(types, path).not.toContain('FAQPage');
+      // FAQPage only on compare pages (docs/COMPETITOR_PAGES_PLAN.md, section 8.1, task 4), and only with
+      // the questions that show on the page. No page has Review or AggregateRating data.
+      if (path.startsWith('/compare/')) {
+        const parsed = blocks.map((block) => JSON.parse(block));
+        const faq = parsed.find((data) => data['@type'] === 'FAQPage');
+        const shown = (await page.locator('main details summary').allInnerTexts()).map((text) => text.trim());
+        if (faq) {
+          expect(faq.mainEntity.map((item: { name: string }) => item.name), path).toEqual(shown);
+        } else {
+          expect(shown.length, path).toBe(0);
+        }
+        expect(parsed.find((data) => data['@type'] === 'WebPage')?.about?.['@type'], path).toBe('SoftwareApplication');
+      } else {
+        expect(types, path).not.toContain('FAQPage');
+      }
+      for (const block of blocks) {
+        expect(block, path).not.toMatch(/"(aggregateRating|review|Review|AggregateRating)"/);
+      }
     }
 
     for (const image of imagePaths) {
