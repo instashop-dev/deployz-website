@@ -216,6 +216,33 @@ test.describe('public design-system contract', () => {
     }
   });
 
+  test('keeps ad and campaign parameters for the sign-up links without loading Google tags', async ({ page }) => {
+    const query = 'gclid=test-gclid&utm_source=google&utm_campaign=byoc&other=ignored';
+    await page.goto(`/deploy-saas-to-customer-aws/?${query}`);
+
+    const expected = `${SIGNUP_URL}?gclid=test-gclid&utm_source=google&utm_campaign=byoc`;
+    const actions = page.locator(`a:text-is("${CTA_LABEL}")`);
+    expect(await actions.count()).toBeGreaterThan(1);
+    for (const action of await actions.all()) {
+      await expect(action).toHaveAttribute('href', expected);
+    }
+
+    // The parameters stay for the rest of the session, also on pages without them in the URL.
+    await page.goto('/pricing/');
+    await expect(page.locator(`a:text-is("${CTA_LABEL}")`).first()).toHaveAttribute('href', expected);
+
+    // Consent Mode defaults to denied, and no Google tag loads before Accept.
+    const consent = await page.evaluate(() =>
+      (window as unknown as { dataLayer: unknown[][] }).dataLayer.map((entry) => Array.from(entry)),
+    );
+    expect(consent[0]).toEqual([
+      'consent',
+      'default',
+      { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' },
+    ]);
+    await expect(page.locator('script[src*="googletagmanager.com"]')).toHaveCount(0);
+  });
+
   test('keeps the approved homepage heading and section count', async ({ page }) => {
     await page.goto('/');
 
@@ -321,6 +348,10 @@ test.describe('public design-system contract', () => {
     // The Google tag loads from googletagmanager.com and sends hits to google-analytics.com.
     expect(headers).toMatch(/script-src[^;]*https:\/\/\*\.googletagmanager\.com/);
     expect(headers).toMatch(/connect-src[^;]*https:\/\/\*\.google-analytics\.com/);
+    // Google Ads conversion measurement loads from googleadservices.com and sends hits to google.com and doubleclick.net.
+    expect(headers).toMatch(/script-src[^;]*https:\/\/www\.googleadservices\.com/);
+    expect(headers).toMatch(/connect-src[^;]*https:\/\/www\.google\.com/);
+    expect(headers).toMatch(/connect-src[^;]*https:\/\/googleads\.g\.doubleclick\.net/);
     expect(robots).toContain('Sitemap: https://deployz.dev/sitemap-index.xml');
   });
 

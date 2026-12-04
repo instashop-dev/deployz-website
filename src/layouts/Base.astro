@@ -1,5 +1,6 @@
 ---
 import CookieBanner from '@/components/site/CookieBanner.astro';
+import SignupAttribution from '@/components/site/SignupAttribution.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
 import {
@@ -85,6 +86,20 @@ const jsonLd = [
     <meta name="theme-color" content="#ffffff" />
     <slot name="head" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!--
+      Google Consent Mode v2. This runs before any Google tag. All storage is denied by default.
+      CookieBanner.astro changes it to granted and loads the tags only after the visitor accepts.
+    -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a
@@ -99,5 +114,6 @@ const jsonLd = [
     </main>
     <SiteFooter />
     <CookieBanner />
+    <SignupAttribution />
   </body>
 </html>

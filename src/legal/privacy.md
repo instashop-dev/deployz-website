@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-updated: "November 7, 2026"
+updated: "December 4, 2026"
 ---
 
 Deployz is operated by Thalia Technologies Private Limited, Mumbai, India ("Deployz", "we", "us"). We respect your privacy. This policy explains the information we collect, how we use it, and your choices.
@@ -43,7 +43,7 @@ We retain information for as long as reasonably necessary to provide services, m
 
 ## 8. Cookies and analytics
 
-We may use cookies and similar technologies for authentication, security, functionality, and analytics. On this website, we use Google Analytics to measure how visitors use the site. Google Analytics loads only after you click Accept in the cookie banner. To change your choice, use the Cookie Settings link in the website footer. You can also manage cookies through your browser.
+We may use cookies and similar technologies for authentication, security, functionality, and analytics. On this website, we use Google Analytics to measure how visitors use the site, and Google Ads to measure the results of our ads. Google Analytics and Google Ads load only after you click Accept in the cookie banner. If you click Reject, these Google tags do not load and we remove their cookies. If you come to this website from an ad or a campaign link, the link can include campaign parameters (for example gclid, gbraid, wbraid, and utm_ values). We keep these parameters in your browser's session storage until you close the tab, and we add them to the link to our sign-up page. This is not a cookie, and we do it whatever your cookie choice is. It lets us know which ad or campaign brought you to Deployz. To change your choice, use the Cookie Settings link in the website footer. You can also manage cookies through your browser.
 
 ## 9. Your privacy rights
 
