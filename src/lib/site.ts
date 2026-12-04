@@ -14,3 +14,22 @@ export const DOCS_API_PIPELINE_URL = '/docs/api/pipeline';
 // Published prices (USD per month). The pricing page, its estimator, and the FAQs read these.
 export const BASE_PRICE = 49;
 export const ENVIRONMENT_PRICE = 19;
+
+// Google tags. They load only after the visitor accepts the cookie banner (see CookieBanner.astro).
+export const GA_ID = 'G-DE7R661L7Z';
+// Google Ads conversion ID, for example 'AW-123456789'. Empty: the site does not configure Google Ads.
+export const GADS_ID = '';
+// Google Ads conversion label for "Signup started" (the part after the slash in send_to).
+// Empty: the site sends no Google Ads conversion event. GA4 still gets sign_up_start.
+export const GADS_SIGNUP_LABEL = '';
+// Query parameters that the site keeps from the landing URL and adds to every sign-up link.
+export const ATTRIBUTION_PARAMS = [
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+];

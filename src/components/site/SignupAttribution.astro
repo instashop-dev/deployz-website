@@ -1,0 +1,94 @@
+---
+// Ad and campaign attribution for sign-ups.
+// 1. Keeps gclid, gbraid, wbraid and utm_* from the landing URL in sessionStorage. This is
+//    first-party, is not a cookie, and does not depend on the cookie choice.
+// 2. Adds the kept parameters to every link to the sign-up page, so the app receives them.
+// 3. On a click on a sign-up link, sends "Signup started": GA4 event sign_up_start and, when
+//    GADS_ID and GADS_SIGNUP_LABEL are set, a Google Ads conversion. These go only if the visitor
+//    accepted cookies (CookieBanner.astro loaded the Google tags).
+import { ATTRIBUTION_PARAMS, GADS_ID, GADS_SIGNUP_LABEL, SIGNUP_URL } from '@/lib/site';
+---
+
+<script is:inline define:vars={{ ATTRIBUTION_PARAMS, GADS_ID, GADS_SIGNUP_LABEL, SIGNUP_URL }}>
+  (function () {
+    var KEY = 'deployz-attribution';
+    var signup = new URL(SIGNUP_URL);
+
+    function readStored() {
+      try {
+        var value = JSON.parse(sessionStorage.getItem(KEY) || '{}');
+        return value && typeof value === 'object' ? value : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function writeStored(value) {
+      try { sessionStorage.setItem(KEY, JSON.stringify(value)); } catch (e) {}
+    }
+
+    // A landing URL with any attribution parameter replaces what was kept before (a new ad click).
+    var landing = new URLSearchParams(location.search);
+    var fromLanding = {};
+    var found = false;
+    ATTRIBUTION_PARAMS.forEach(function (name) {
+      var value = landing.get(name);
+      if (value) {
+        fromLanding[name] = value.slice(0, 500);
+        found = true;
+      }
+    });
+    if (found) writeStored(fromLanding);
+    var params = found ? fromLanding : readStored();
+
+    function signupLink(target) {
+      var link = target && target.closest ? target.closest('a[href]') : null;
+      if (!link) return null;
+      try {
+        var url = new URL(link.href, location.href);
+        if (url.host !== signup.host || url.pathname.replace(/\/$/, '') !== signup.pathname.replace(/\/$/, '')) return null;
+        return { link: link, url: url };
+      } catch (e) {
+        return null;
+      }
+    }
+    function decorate(match) {
+      var changed = false;
+      ATTRIBUTION_PARAMS.forEach(function (name) {
+        if (params[name] && !match.url.searchParams.has(name)) {
+          match.url.searchParams.set(name, params[name]);
+          changed = true;
+        }
+      });
+      if (changed) match.link.href = match.url.toString();
+    }
+
+    if (Object.keys(params).length) {
+      document.querySelectorAll('a[href]').forEach(function (link) {
+        var match = signupLink(link);
+        if (match) decorate(match);
+      });
+    }
+
+    // Capture phase, so this runs before the browser leaves the page. It also covers links added later.
+    document.addEventListener(
+      'click',
+      function (event) {
+        var match = signupLink(event.target);
+        if (!match) return;
+        decorate(match);
+        if (!window.deployzGoogleTagsLoaded || typeof window.gtag !== 'function') return;
+        window.gtag('event', 'sign_up_start', {
+          link_url: match.url.origin + match.url.pathname,
+          transport_type: 'beacon',
+        });
+        if (GADS_ID && GADS_SIGNUP_LABEL) {
+          window.gtag('event', 'conversion', {
+            send_to: GADS_ID + '/' + GADS_SIGNUP_LABEL,
+            transport_type: 'beacon',
+          });
+        }
+      },
+      true,
+    );
+  })();
+</script>

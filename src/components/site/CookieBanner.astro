@@ -1,7 +1,8 @@
 ---
-// Google Analytics loads only after the visitor accepts. The choice is kept in localStorage.
-// Without JavaScript, the banner stays hidden and Google Analytics does not load.
-const GA_ID = 'G-DE7R661L7Z';
+// Google tags (Google Analytics and Google Ads) load only after the visitor accepts.
+// The choice is kept in localStorage. Base.astro sets the Consent Mode v2 defaults to denied
+// before this script runs. Without JavaScript, the banner stays hidden and no Google tag loads.
+import { GA_ID, GADS_ID } from '@/lib/site';
 ---
 
 <section
@@ -12,7 +13,7 @@ const GA_ID = 'G-DE7R661L7Z';
 >
   <div class="container-site flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
     <p class="text-[14px] text-muted-foreground">
-      We use Google Analytics cookies to measure how visitors use this site. These cookies load only if you accept.
+      We use Google Analytics cookies to measure how visitors use this site, and Google Ads cookies to measure our ads. These cookies load only if you accept.
     </p>
     <div class="flex shrink-0 flex-wrap gap-3">
       <button type="button" class="btn btn-secondary flex-1 sm:flex-none" data-cookie-choice="denied">Reject</button>
@@ -21,7 +22,7 @@ const GA_ID = 'G-DE7R661L7Z';
   </div>
 </section>
 
-<script is:inline define:vars={{ GA_ID }}>
+<script is:inline define:vars={{ GA_ID, GADS_ID }}>
   (function () {
     var KEY = 'deployz-cookie-consent';
     var banner = document.querySelector('[data-cookie-banner]');
@@ -33,24 +34,34 @@ const GA_ID = 'G-DE7R661L7Z';
     function write(value) {
       try { localStorage.setItem(KEY, value); } catch (e) {}
     }
-    function loadAnalytics() {
+    function loadGoogleTags() {
       if (loaded) return;
       loaded = true;
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+      });
       window.gtag('js', new Date());
       window.gtag('config', GA_ID);
+      if (GADS_ID) window.gtag('config', GADS_ID);
       var script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
       document.head.appendChild(script);
+      // SignupAttribution.astro sends sign-up events only when this is true.
+      window.deployzGoogleTagsLoaded = true;
     }
-    function clearAnalyticsCookies() {
+    function clearGoogleCookies() {
       var host = location.hostname;
       var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
       document.cookie.split(';').forEach(function (cookie) {
         var name = cookie.split('=')[0].trim();
-        if (name.indexOf('_ga') !== 0) return;
+        // _ga*: Google Analytics. _gcl_*: Google Ads.
+        if (name.indexOf('_ga') !== 0 && name.indexOf('_gcl_') !== 0) return;
         domains.forEach(function (domain) {
           document.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
         });
@@ -58,9 +69,9 @@ const GA_ID = 'G-DE7R661L7Z';
     }
 
     var choice = read();
-    if (choice === 'granted') loadAnalytics();
-    // Google Analytics can write its cookies again while the page unloads, so clear them on each visit.
-    else if (choice === 'denied') clearAnalyticsCookies();
+    if (choice === 'granted') loadGoogleTags();
+    // Google tags can write their cookies again while the page unloads, so clear them on each visit.
+    else if (choice === 'denied') clearGoogleCookies();
     else if (banner) banner.hidden = false;
 
     if (banner) {
@@ -71,10 +82,10 @@ const GA_ID = 'G-DE7R661L7Z';
         write(choice);
         banner.hidden = true;
         if (choice === 'granted') {
-          loadAnalytics();
+          loadGoogleTags();
         } else {
-          clearAnalyticsCookies();
-          // Google Analytics cannot be unloaded from a page. Reload so it stops.
+          clearGoogleCookies();
+          // Google tags cannot be unloaded from a page. Reload so they stop.
           if (loaded) location.reload();
         }
       });
