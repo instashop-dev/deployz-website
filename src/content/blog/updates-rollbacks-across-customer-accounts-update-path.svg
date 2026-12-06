@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 690" width="400" height="690" font-family="Inter Variable, Inter, system-ui, sans-serif">
+<rect x="0" y="0" width="400" height="690" fill="#FFFFFF"/>
+<rect x="32" y="16" width="296" height="64" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+<text x="48" y="42" font-size="15" font-weight="600" fill="#111111">Deployz dashboard</text>
+<text x="48" y="64" font-size="14" fill="#52525B">You start each deploy or rollback</text>
+<line x1="180" y1="80" x2="180" y2="160" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="180" cy="80" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="180" cy="160" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<text x="190" y="110" font-size="14" fill="#52525B">fetched by the connector</text>
+<rect x="12" y="140" width="376" height="528" rx="14" fill="none" stroke="#71717A" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="24" y="129" width="172" height="22" rx="6" fill="#FFFFFF" stroke="#71717A" stroke-width="1"/>
+<text x="36" y="145" font-size="14" fill="#52525B">Customer AWS account</text>
+<rect x="32" y="160" width="296" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1"/>
+<text x="48" y="186" font-size="15" font-weight="600" fill="#111111">Deployz connector</text>
+<text x="48" y="208" font-size="14" fill="#52525B">Runs each step in this account</text>
+<line x1="180" y1="224" x2="180" y2="256" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="180" cy="224" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="180" cy="256" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<text x="190" y="245" font-size="14" fill="#52525B">deploy</text>
+<rect x="32" y="256" width="296" height="64" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+<text x="48" y="282" font-size="15" font-weight="600" fill="#111111">Migration task</text>
+<text x="48" y="304" font-size="14" fill="#52525B">Runs once, before services update</text>
+<line x1="180" y1="320" x2="180" y2="352" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="180" cy="320" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="180" cy="352" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<text x="190" y="341" font-size="14" fill="#52525B">exit 0</text>
+<rect x="32" y="352" width="296" height="64" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+<text x="48" y="378" font-size="15" font-weight="600" fill="#111111">ECS services</text>
+<text x="48" y="400" font-size="14" fill="#52525B">Rolled to the new release</text>
+<line x1="104" y1="416" x2="104" y2="448" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="104" cy="416" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="104" cy="448" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<text x="114" y="437" font-size="14" fill="#52525B">checks pass</text>
+<line x1="256" y1="416" x2="256" y2="448" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="256" cy="416" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="256" cy="448" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<text x="266" y="437" font-size="14" fill="#52525B">fails</text>
+<rect x="32" y="448" width="144" height="80" rx="12" fill="#F0FDF4" stroke="#15803D" stroke-width="1"/>
+<text x="48" y="474" font-size="15" font-weight="600" fill="#15803D">Live</text>
+<text x="48" y="496" font-size="14" fill="#52525B">Release</text>
+<text x="48" y="516" font-size="14" fill="#52525B">promoted</text>
+<rect x="184" y="448" width="144" height="80" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+<text x="200" y="474" font-size="15" font-weight="600" fill="#111111">Failed update</text>
+<text x="200" y="496" font-size="14" fill="#52525B">Previous release</text>
+<text x="200" y="516" font-size="14" fill="#52525B">keeps serving</text>
+<rect x="32" y="560" width="296" height="84" rx="12" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1"/>
+<text x="48" y="586" font-size="15" font-weight="600" fill="#111111">Database (Amazon RDS)</text>
+<text x="48" y="608" font-size="14" fill="#52525B">Migrations change its schema</text>
+<text x="48" y="628" font-size="14" fill="#52525B">A rollback does not reverse them</text>
+<path d="M328 192 H356 V384 H328" fill="none" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="328" cy="192" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<circle cx="328" cy="384" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<text x="348" y="245" font-size="14" fill="#52525B" text-anchor="end">rollback</text>
+<path d="M356 384 V602 H328" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="328" cy="602" r="3" fill="#FFFFFF" stroke="#A1A1AA" stroke-width="1.5"/>
+<line x1="350" y1="534" x2="362" y2="546" stroke="#71717A" stroke-width="1.5"/>
+<line x1="362" y1="534" x2="350" y2="546" stroke="#71717A" stroke-width="1.5"/>
+</svg>
