@@ -351,7 +351,12 @@ test.describe('public design-system contract', () => {
     // Google Ads conversion measurement loads from googleadservices.com and sends hits to google.com and doubleclick.net.
     expect(headers).toMatch(/script-src[^;]*https:\/\/www\.googleadservices\.com/);
     expect(headers).toMatch(/connect-src[^;]*https:\/\/www\.google\.com/);
-    expect(headers).toMatch(/connect-src[^;]*https:\/\/googleads\.g\.doubleclick\.net/);
+    expect(headers).toMatch(/connect-src[^;]*https:\/\/\*\.g\.doubleclick\.net/);
+    // GA4 sends hits to analytics.google.com. Google Ads conversion measurement also uses ad.doubleclick.net.
+    expect(headers).toMatch(/connect-src[^;]*https:\/\/analytics\.google\.com/);
+    expect(headers).toMatch(/connect-src[^;]*https:\/\/ad\.doubleclick\.net/);
+    expect(headers).toMatch(/img-src[^;]*https:\/\/ad\.doubleclick\.net/);
+    expect(headers).toMatch(/img-src[^;]*https:\/\/\*\.g\.doubleclick\.net/);
     expect(robots).toContain('Sitemap: https://deployz.dev/sitemap-index.xml');
   });
 
