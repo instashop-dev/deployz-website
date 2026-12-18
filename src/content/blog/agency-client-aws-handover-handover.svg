@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" font-family="Inter Variable, Inter, system-ui, sans-serif" font-size="15" fill="#111111">
+  <rect width="400" height="500" fill="#FFFFFF" />
+
+  <rect x="8" y="24" width="384" height="276" rx="14" fill="none" stroke="#71717A" stroke-dasharray="5 4" />
+  <rect x="22" y="13" width="170" height="22" rx="4" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="107" y="29" text-anchor="middle" font-size="14" font-weight="600">Client AWS account</text>
+
+  <rect x="28" y="52" width="344" height="58" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="77" text-anchor="middle" font-weight="600">Application resources</text>
+  <text x="200" y="98" text-anchor="middle" font-size="14" fill="#52525B">Compute, database, storage, DNS</text>
+
+  <rect x="28" y="124" width="164" height="70" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="110" y="152" text-anchor="middle" font-weight="600">Billing</text>
+  <text x="110" y="174" text-anchor="middle" font-size="14" fill="#52525B">Client payment method</text>
+
+  <rect x="208" y="124" width="164" height="70" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="290" y="152" text-anchor="middle" font-weight="600">Root user</text>
+  <text x="290" y="174" text-anchor="middle" font-size="14" fill="#52525B">Client email, MFA on</text>
+
+  <rect x="28" y="214" width="344" height="58" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="239" text-anchor="middle" font-weight="600">IAM role for the agency</text>
+  <text x="200" y="260" text-anchor="middle" font-size="14" fill="#52525B">The client can revoke it</text>
+
+  <line x1="120" y1="272" x2="120" y2="398" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="120" cy="272" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="120" cy="398" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="112" y="330" text-anchor="end" font-size="14" fill="#52525B">Assume role</text>
+  <text x="112" y="348" text-anchor="end" font-size="14" fill="#52525B">with external ID</text>
+
+  <line x1="280" y1="300" x2="280" y2="398" stroke="#71717A" stroke-width="1.5" stroke-dasharray="4 4" />
+  <circle cx="280" cy="398" r="3.5" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5" />
+  <path d="M272 341 L288 357 M288 341 L272 357" stroke="#71717A" stroke-width="1.5" />
+  <text x="294" y="330" font-size="14" fill="#52525B">IAM user</text>
+  <text x="294" y="348" font-size="14" fill="#52525B">access keys</text>
+  <text x="294" y="366" font-size="14" fill="#52525B">Removed</text>
+
+  <rect x="28" y="402" width="344" height="70" rx="12" fill="#FAFAFA" stroke="#D4D4D8" />
+  <text x="200" y="430" text-anchor="middle" font-weight="600">Agency AWS account</text>
+  <text x="200" y="452" text-anchor="middle" font-size="14" fill="#52525B">Ships updates through the role</text>
+</svg>
