@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="630" viewBox="0 0 400 630" font-family="Inter Variable, Inter, system-ui, sans-serif" font-size="15" fill="#111111">
+  <rect width="400" height="630" fill="#FFFFFF" />
+
+  <!-- Repository -->
+  <rect x="20" y="16" width="360" height="56" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="40" text-anchor="middle" font-weight="600">GitHub repository</text>
+  <text x="200" y="60" text-anchor="middle" font-size="14" fill="#52525B">Deployz GitHub App</text>
+
+  <line x1="200" y1="72" x2="200" y2="112" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="72" r="3" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="112" r="3" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="210" y="97" font-size="14" fill="#52525B">Repository files</text>
+
+  <!-- Deployz detectors (the one brand element) -->
+  <rect x="20" y="112" width="360" height="64" rx="12" fill="#EFF6FF" stroke="#2563EB" />
+  <text x="200" y="138" text-anchor="middle" font-weight="600">Rule-based detectors</text>
+  <text x="200" y="160" text-anchor="middle" font-size="14" fill="#52525B">Dockerfile, port, start, health, data</text>
+
+  <!-- Rules result path -->
+  <line x1="70" y1="176" x2="70" y2="380" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="70" cy="176" r="3" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="70" cy="380" r="3" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="80" y="270" font-size="14" fill="#52525B">Rules</text>
+  <text x="80" y="288" font-size="14" fill="#52525B">result</text>
+
+  <!-- AI fallback path -->
+  <line x1="290" y1="176" x2="290" y2="216" stroke="#71717A" stroke-width="1.5" stroke-dasharray="4 4" />
+  <circle cx="290" cy="176" r="3" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5" />
+  <circle cx="290" cy="216" r="3" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5" />
+  <text x="282" y="201" text-anchor="end" font-size="14" fill="#52525B">Open questions only</text>
+
+  <rect x="200" y="216" width="180" height="120" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="290" y="240" text-anchor="middle" font-weight="600">AI model</text>
+  <text x="290" y="262" text-anchor="middle" font-size="14" fill="#52525B">Up to 8 files,</text>
+  <text x="290" y="280" text-anchor="middle" font-size="14" fill="#52525B">24,000 characters,</text>
+  <text x="290" y="298" text-anchor="middle" font-size="14" fill="#52525B">secret-looking</text>
+  <text x="290" y="316" text-anchor="middle" font-size="14" fill="#52525B">values redacted</text>
+
+  <line x1="290" y1="336" x2="290" y2="380" stroke="#71717A" stroke-width="1.5" stroke-dasharray="4 4" />
+  <circle cx="290" cy="336" r="3" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5" />
+  <circle cx="290" cy="380" r="3" fill="#FFFFFF" stroke="#71717A" stroke-width="1.5" />
+  <text x="282" y="363" text-anchor="end" font-size="14" fill="#52525B">Fills gaps</text>
+
+  <!-- Readiness outcome -->
+  <rect x="20" y="380" width="360" height="132" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="404" text-anchor="middle" font-weight="600">Required items</text>
+  <rect x="36" y="414" width="328" height="26" rx="6" fill="#FAFAFA" stroke="#E4E4E7" />
+  <text x="200" y="432" text-anchor="middle" font-size="14">Set in Deployz</text>
+  <rect x="36" y="444" width="328" height="26" rx="6" fill="#FAFAFA" stroke="#E4E4E7" />
+  <text x="200" y="462" text-anchor="middle" font-size="14">Change in your repository</text>
+  <rect x="36" y="474" width="328" height="26" rx="6" fill="#FAFAFA" stroke="#E4E4E7" />
+  <text x="200" y="492" text-anchor="middle" font-size="14">Not supported</text>
+
+  <line x1="200" y1="512" x2="200" y2="556" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="512" r="3" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="556" r="3" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="210" y="539" font-size="14" fill="#52525B">A prediction</text>
+
+  <!-- Proof -->
+  <rect x="20" y="556" width="360" height="56" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="200" y="580" text-anchor="middle" font-weight="600">Test deployment</text>
+  <text x="200" y="600" text-anchor="middle" font-size="14" fill="#52525B">In your own AWS account</text>
+</svg>
