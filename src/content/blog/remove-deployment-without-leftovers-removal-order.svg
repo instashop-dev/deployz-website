@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="580" viewBox="0 0 400 580" font-family="Inter Variable, Inter, system-ui, sans-serif" font-size="15" fill="#111111">
+  <rect width="400" height="580" fill="#FFFFFF" />
+
+  <rect x="8" y="24" width="384" height="544" rx="14" fill="none" stroke="#71717A" stroke-dasharray="5 4" />
+  <rect x="22" y="13" width="182" height="22" rx="4" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="113" y="29" text-anchor="middle" font-size="14" font-weight="600">Customer AWS account</text>
+
+  <rect x="28" y="52" width="344" height="116" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="48" y="80" font-weight="600">1. Remove deployment</text>
+  <text x="48" y="106">Deletes the application,</text>
+  <text x="48" y="126">the cache and the network</text>
+  <text x="48" y="152" font-size="14" fill="#52525B">Started by you in the Deployz dashboard</text>
+
+  <line x1="200" y1="168" x2="200" y2="208" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="168" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="208" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="212" y="193" font-size="14" fill="#52525B">then</text>
+
+  <rect x="28" y="208" width="344" height="140" rx="12" fill="#FFFFFF" stroke="#D4D4D8" />
+  <text x="48" y="236" font-weight="600">2. Delete retained data</text>
+  <text x="48" y="262">Deletes the database, its</text>
+  <text x="48" y="282">credentials, the S3 bucket and</text>
+  <text x="48" y="302">the network the database uses</text>
+  <text x="48" y="330" font-size="14" fill="#52525B">Started by you; the connector stays</text>
+
+  <line x1="200" y1="348" x2="200" y2="388" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="348" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <circle cx="200" cy="388" r="3.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5" />
+  <text x="212" y="373" font-size="14" fill="#52525B">then</text>
+
+  <rect x="28" y="388" width="344" height="124" rx="12" fill="#EFF6FF" stroke="#2563EB" />
+  <text x="48" y="416" font-weight="600">3. Delete the connector stack</text>
+  <text x="48" y="442">Deployz connector stack</text>
+  <text x="48" y="470" font-size="14" fill="#52525B">Deleted by the customer in</text>
+  <text x="48" y="490" font-size="14" fill="#52525B">the CloudFormation console</text>
+
+  <text x="200" y="546" text-anchor="middle" font-size="14" fill="#52525B">Then nothing remains</text>
+</svg>
